@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bamse - Världens Starkaste Björn | Fan Sida</title>
+    <meta name="description" content="En fansida tillägnad Bamse, världens starkaste björn, skapad av Rune Andréasson. Utforska karaktärer, äventyr och Bamsevärlden!">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+    <!-- Swiper.js CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+    <!-- AOS - Animate On Scroll -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Floating particles container -->
+    <div id="particles-container" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="#hero" class="nav-logo">
+                <span class="logo-paw">&#128062;</span>
+                <span class="logo-text">Bamse</span>
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="Meny">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero">Hem</a></li>
+                <li><a href="#om-bamse">Om Bamse</a></li>
+                <li><a href="#karaktarer">Karaktärer</a></li>
+                <li><a href="#aventyr">Äventyr</a></li>
+                <li><a href="#varld">Bamsevärlden</a></li>
+                <li><a href="#skaparen">Skaparen</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="hero">
+        <div class="hero-sky">
+            <div class="cloud cloud-1"></div>
+            <div class="cloud cloud-2"></div>
+            <div class="cloud cloud-3"></div>
+            <div class="cloud cloud-4"></div>
+            <div class="sun"></div>
+            <div class="sun-rays"></div>
+        </div>
+
+        <div class="hero-content">
+            <div class="hanging-sign hero-sign">
+                <div class="sign-rope sign-rope-left"></div>
+                <div class="sign-rope sign-rope-right"></div>
+                <div class="sign-board">
+                    <h1>Bamse</h1>
+                    <p class="hero-subtitle">Världens Starkaste Björn</p>
+                </div>
+            </div>
+            <p class="hero-tagline" data-aos="fade-up" data-aos-delay="400">
+                En magisk resa genom Rune Andréassons underbara serievärld
+            </p>
+            <a href="#om-bamse" class="honey-btn" data-aos="zoom-in" data-aos-delay="600">
+                <span class="honey-btn-text">Utforska Bamsevärlden</span>
+                <span class="honey-drip"></span>
+            </a>
+        </div>
+
+        <!-- Animated forest foreground -->
+        <div class="hero-forest">
+            <svg class="forest-svg" viewBox="0 0 1440 320" preserveAspectRatio="none">
+                <path class="forest-back" d="M0,320 L0,200 Q60,120 120,180 Q160,100 200,160 Q240,80 280,150 Q320,60 360,140 Q400,90 440,160 Q480,70 520,150 Q560,100 600,170 Q640,80 680,150 Q720,60 760,140 Q800,90 840,170 Q880,70 920,150 Q960,100 1000,160 Q1040,80 1080,150 Q1120,60 1160,140 Q1200,90 1240,170 Q1280,80 1320,150 Q1360,100 1400,160 L1440,140 L1440,320 Z"/>
+                <path class="forest-mid" d="M0,320 L0,220 Q50,160 100,200 Q140,130 180,190 Q220,110 260,180 Q300,100 340,170 Q380,120 420,190 Q460,100 500,180 Q540,130 580,200 Q620,110 660,180 Q700,90 740,170 Q780,120 820,190 Q860,100 900,180 Q940,130 980,200 Q1020,110 1060,180 Q1100,100 1140,170 Q1180,120 1220,190 Q1260,110 1300,180 Q1340,130 1380,200 L1440,180 L1440,320 Z"/>
+                <path class="forest-front" d="M0,320 L0,250 Q40,200 80,230 Q120,170 160,220 Q200,150 240,210 Q280,160 320,220 Q360,140 400,210 Q440,170 480,230 Q520,150 560,220 Q600,180 640,240 Q680,170 720,220 Q760,150 800,210 Q840,170 880,230 Q920,150 960,220 Q1000,180 1040,240 Q1080,160 1120,220 Q1160,170 1200,230 Q1240,150 1280,210 Q1320,170 1360,230 Q1400,190 1440,220 L1440,320 Z"/>
+            </svg>
+        </div>
+
+        <!-- Animated bee -->
+        <div class="bee" id="heroBee" aria-hidden="true">
+            <div class="bee-body">
+                <div class="bee-wing bee-wing-left"></div>
+                <div class="bee-wing bee-wing-right"></div>
+                <div class="bee-stripe"></div>
+                <div class="bee-stripe bee-stripe-2"></div>
+                <div class="bee-face">
+                    <div class="bee-eye"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Bamse Section -->
+    <section class="section section-about" id="om-bamse">
+        <div class="section-bg-pattern"></div>
+        <div class="container">
+            <div class="hanging-sign section-sign" data-aos="swing-in">
+                <div class="sign-rope sign-rope-left"></div>
+                <div class="sign-rope sign-rope-right"></div>
+                <div class="sign-board">
+                    <h2>Om Bamse</h2>
+                </div>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-card about-card-main" data-aos="fade-right" data-aos-duration="800">
+                    <div class="about-card-inner">
+                        <div class="honey-jar-icon">
+                            <svg viewBox="0 0 100 100" class="honey-jar-svg">
+                                <ellipse cx="50" cy="75" rx="30" ry="20" fill="#D4A017"/>
+                                <rect x="20" y="35" width="60" height="42" rx="8" fill="#F5C518"/>
+                                <rect x="25" y="28" width="50" height="12" rx="4" fill="#8B4513"/>
+                                <ellipse cx="50" cy="28" rx="20" ry="5" fill="#A0522D"/>
+                                <text x="50" y="62" text-anchor="middle" font-size="12" fill="#8B4513" font-weight="bold">DUNDER</text>
+                                <text x="50" y="74" text-anchor="middle" font-size="10" fill="#8B4513">HONUNG</text>
+                                <!-- Honey drip -->
+                                <path d="M35,77 Q35,90 38,95 Q40,100 42,95 Q45,85 42,77" fill="#F5C518" class="honey-drip-svg"/>
+                            </svg>
+                        </div>
+                        <h3>Världens Starkaste Björn</h3>
+                        <p>Bamse är en liten, snäll björn som blir <strong>världens starkaste</strong> när han äter sin farmors <em>dunderhonung</em>. Men det som verkligen gör Bamse speciell är inte hans styrka &ndash; det är hans enorma hjärta och hans tro på att alla kan bli snälla.</p>
+                        <p>Bamse löser problem med vänlighet och klokhet. Våld är alltid sista utvägen, och även skurkarna förtjänar en andra chans. Det är budskapet som gjort Bamse älskad av generationer.</p>
+                    </div>
+                </div>
+
+                <div class="about-facts" data-aos="fade-left" data-aos-duration="800">
+                    <div class="fact-card">
+                        <div class="fact-icon">&#128218;</div>
+                        <div class="fact-text">
+                            <strong>Första numret</strong>
+                            <span>1966</span>
+                        </div>
+                    </div>
+                    <div class="fact-card">
+                        <div class="fact-icon">&#127891;</div>
+                        <div class="fact-text">
+                            <strong>Skapare</strong>
+                            <span>Rune Andréasson</span>
+                        </div>
+                    </div>
+                    <div class="fact-card">
+                        <div class="fact-icon">&#127480;&#127466;</div>
+                        <div class="fact-text">
+                            <strong>Ursprung</strong>
+                            <span>Sverige</span>
+                        </div>
+                    </div>
+                    <div class="fact-card">
+                        <div class="fact-icon">&#128149;</div>
+                        <div class="fact-text">
+                            <strong>Motto</strong>
+                            <span>"Den som är stark måste också vara snäll"</span>
+                        </div>
+                    </div>
+                    <div class="fact-card">
+                        <div class="fact-icon">&#127855;</div>
+                        <div class="fact-text">
+                            <strong>Superkraft</strong>
+                            <span>Dunderhonung!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Characters Section -->
+    <section class="section section-characters" id="karaktarer">
+        <div class="container">
+            <div class="hanging-sign section-sign" data-aos="swing-in">
+                <div class="sign-rope sign-rope-left"></div>
+                <div class="sign-rope sign-rope-right"></div>
+                <div class="sign-board">
+                    <h2>Karaktärer</h2>
+                </div>
+            </div>
+
+            <div class="characters-grid">
+                <!-- Bamse -->
+                <div class="character-card" data-aos="flip-left" data-aos-delay="0">
+                    <div class="character-card-inner">
+                        <div class="character-card-front">
+                            <div class="character-avatar" style="background: linear-gradient(135deg, #8B6914, #D4A017);">
+                                <span class="character-emoji">&#128059;</span>
+                            </div>
+                            <h3>Bamse</h3>
+                            <p class="character-title">Världens Starkaste Björn</p>
+                        </div>
+                        <div class="character-card-back">
+                            <h3>Bamse</h3>
+                            <p>En snäll och rättvis liten björn som bor i ett litet hus nära skogen. Med farmors dunderhonung blir han oövervinnerlig, men hans riktiga styrka ligger i hans goda hjärta.</p>
+                            <div class="character-traits">
+                                <span class="trait">Snäll</span>
+                                <span class="trait">Stark</span>
+                                <span class="trait">Modig</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lille Skutt -->
+                <div class="character-card" data-aos="flip-left" data-aos-delay="100">
+                    <div class="character-card-inner">
+                        <div class="character-card-front">
+                            <div class="character-avatar" style="background: linear-gradient(135deg, #E8E8E8, #FFFFFF);">
+                                <span class="character-emoji">&#128048;</span>
+                            </div>
+                            <h3>Lille Skutt</h3>
+                            <p class="character-title">Den Modiga Kaninen</p>
+                        </div>
+                        <div class="character-card-back">
+                            <h3>Lille Skutt</h3>
+                            <p>En liten vit kanin som är Bamses bästa vän. Han är ofta rädd och nervös, men när det verkligen gäller visar han ett otroligt mod. Han springer snabbast av alla!</p>
+                            <div class="character-traits">
+                                <span class="trait">Snabb</span>
+                                <span class="trait">Lojal</span>
+                                <span class="trait">Modig</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skalman -->
+                <div class="character-card" data-aos="flip-left" data-aos-delay="200">
+                    <div class="character-card-inner">
+                        <div class="character-card-front">
+                            <div class="character-avatar" style="background: linear-gradient(135deg, #2E7D32, #66BB6A);">
+                                <span class="character-emoji">&#128034;</span>
+                            </div>
+                            <h3>Skalman</h3>
+                            <p class="character-title">Det Kloka Geniet</p>
+                        </div>
+                        <div class="character-card-back">
+                            <h3>Skalman</h3>
+                            <p>En genialisk sköldpadda och uppfinnare som har allt man kan tänka sig i sitt skal. Han lever efter ett strikt mat- och sovschema och hittar alltid en vetenskaplig lösning.</p>
+                            <div class="character-traits">
+                                <span class="trait">Genial</span>
+                                <span class="trait">Uppfinnare</span>
+                                <span class="trait">Metodisk</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Farmor -->
+                <div class="character-card" data-aos="flip-left" data-aos-delay="300">
+                    <div class="character-card-inner">
+                        <div class="character-card-front">
+                            <div class="character-avatar" style="background: linear-gradient(135deg, #F8BBD0, #F48FB1);">
+                                <span class="character-emoji">&#128100;</span>
+                            </div>
+                            <h3>Farmor</h3>
+                            <p class="character-title">Dunderhonungens Skapare</p>
+                        </div>
+                        <div class="character-card-back">
+                            <h3>Farmor</h3>
+                            <p>Bamses kloka farmor som tillverkar den magiska dunderhonungen. Hon är omtänksam, vis och alltid redo att hjälpa. Ingen vet det hemliga receptet utom hon!</p>
+                            <div class="character-traits">
+                                <span class="trait">Vis</span>
+                                <span class="trait">Omtänksam</span>
+                                <span class="trait">Hemlig</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kransen -->
+                <div class="character-card" data-aos="flip-left" data-aos-delay="400">
+                    <div class="character-card-inner">
+                        <div class="character-card-front">
+                            <div class="character-avatar" style="background: linear-gradient(135deg, #424242, #757575);">
+                                <span class="character-emoji">&#128058;</span>
+                            </div>
+                            <h3>Vargen</h3>
+                            <p class="character-title">Skurken Med Gott Hjärta</p>
+                        </div>
+                        <div class="character-card-back">
+                            <h3>Vargen</h3>
+                            <p>Vargen försöker ofta stjäla och luras, men innerst inne har han ett gott hjärta. Bamse visar gång på gång att alla förtjänar en chans att bli bättre.</p>
+                            <div class="character-traits">
+                                <span class="trait">Listig</span>
+                                <span class="trait">Rolig</span>
+                                <span class="trait">Föränderlig</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Husmusen -->
+                <div class="character-card" data-aos="flip-left" data-aos-delay="500">
+                    <div class="character-card-inner">
+                        <div class="character-card-front">
+                            <div class="character-avatar" style="background: linear-gradient(135deg, #BCAAA4, #D7CCC8);">
+                                <span class="character-emoji">&#128045;</span>
+                            </div>
+                            <h3>Husmusen</h3>
+                            <p class="character-title">Den Lilla Vännen</p>
+                        </div>
+                        <div class="character-card-back">
+                            <h3>Husmusen</h3>
+                            <p>En liten mus som bor hos Bamse. Trots sin ringa storlek har Husmusen ett stort hjärta och är alltid med på äventyr tillsammans med sina vänner.</p>
+                            <div class="character-traits">
+                                <span class="trait">Liten</span>
+                                <span class="trait">Modig</span>
+                                <span class="trait">Trogen</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Adventures Carousel Section -->
+    <section class="section section-adventures" id="aventyr">
+        <div class="container">
+            <div class="hanging-sign section-sign" data-aos="swing-in">
+                <div class="sign-rope sign-rope-left"></div>
+                <div class="sign-rope sign-rope-right"></div>
+                <div class="sign-board">
+                    <h2>Klassiska Äventyr</h2>
+                </div>
+            </div>
+
+            <div class="swiper adventures-swiper" data-aos="fade-up">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="adventure-card">
+                            <div class="adventure-scene" style="background: linear-gradient(135deg, #1a237e, #283593);">
+                                <div class="adventure-stars"></div>
+                                <span class="adventure-icon">&#127756;</span>
+                            </div>
+                            <div class="adventure-content">
+                                <h3>Bamse och Världsresan</h3>
+                                <p>Bamse, Lille Skutt och Skalman ger sig ut på en spännande resa runt hela världen! De möter nya vänner och upplever fantastiska äventyr i fjärran länder.</p>
+                                <div class="adventure-tags">
+                                    <span>Äventyr</span>
+                                    <span>Vänskap</span>
+                                    <span>Klassiker</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="adventure-card">
+                            <div class="adventure-scene" style="background: linear-gradient(135deg, #b71c1c, #d32f2f);">
+                                <span class="adventure-icon">&#128293;</span>
+                            </div>
+                            <div class="adventure-content">
+                                <h3>Bamse och Reinard Räv</h3>
+                                <p>Den listiga Reinard Räv ställer till med trubbel i byn. Men Bamse vet att även den slipigaste räv kan lära sig att vara snäll.</p>
+                                <div class="adventure-tags">
+                                    <span>Spänning</span>
+                                    <span>Moral</span>
+                                    <span>Humor</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="adventure-card">
+                            <div class="adventure-scene" style="background: linear-gradient(135deg, #1b5e20, #388e3c);">
+                                <span class="adventure-icon">&#127795;</span>
+                            </div>
+                            <div class="adventure-content">
+                                <h3>Bamse och Skogen</h3>
+                                <p>När skogen hotas av förstörelse måste Bamse och vännerna samarbeta för att rädda djurens hem. Ett tidigt miljöäventyr med viktigt budskap!</p>
+                                <div class="adventure-tags">
+                                    <span>Miljö</span>
+                                    <span>Samarbete</span>
+                                    <span>Natur</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="adventure-card">
+                            <div class="adventure-scene" style="background: linear-gradient(135deg, #4a148c, #7b1fa2);">
+                                <span class="adventure-icon">&#128302;</span>
+                            </div>
+                            <div class="adventure-content">
+                                <h3>Skalmans Uppfinningar</h3>
+                                <p>Skalman har byggt en fantastisk maskin, men något går snett! Följ med på ett hisnande äventyr där vetenskap möter magi.</p>
+                                <div class="adventure-tags">
+                                    <span>Vetenskap</span>
+                                    <span>Uppfinning</span>
+                                    <span>Kaos</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="adventure-card">
+                            <div class="adventure-scene" style="background: linear-gradient(135deg, #e65100, #f57c00);">
+                                <span class="adventure-icon">&#127855;</span>
+                            </div>
+                            <div class="adventure-content">
+                                <h3>Dunderhonungens Hemlighet</h3>
+                                <p>Dunderhonungen har försvunnit! Bamse måste hitta farmors hemliga recept innan det hamnar i fel händer. En klassisk historia om ansvar och makt.</p>
+                                <div class="adventure-tags">
+                                    <span>Mysterium</span>
+                                    <span>Spänning</span>
+                                    <span>Klassiker</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="adventure-card">
+                            <div class="adventure-scene" style="background: linear-gradient(135deg, #01579b, #0288d1);">
+                                <span class="adventure-icon">&#9924;</span>
+                            </div>
+                            <div class="adventure-content">
+                                <h3>Bamse och Vinteräventyret</h3>
+                                <p>Vintern har kommit till Bamses by och med den en mystisk snöstorm. Bamse och hans vänner måste rädda byborna och hitta hemvägen.</p>
+                                <div class="adventure-tags">
+                                    <span>Vinter</span>
+                                    <span>Räddning</span>
+                                    <span>Vänskap</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-button-next"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bamse World Section -->
+    <section class="section section-world" id="varld">
+        <div class="container">
+            <div class="hanging-sign section-sign" data-aos="swing-in">
+                <div class="sign-rope sign-rope-left"></div>
+                <div class="sign-rope sign-rope-right"></div>
+                <div class="sign-board">
+                    <h2>Bamsevärlden</h2>
+                </div>
+            </div>
+
+            <div class="world-grid">
+                <div class="world-card" data-aos="zoom-in" data-aos-delay="0">
+                    <div class="world-card-icon">&#127968;</div>
+                    <h3>Bamses Stuga</h3>
+                    <p>Det mysiga lilla huset i skogsbrynet där Bamse bor med sin familj. Alltid med rök ur skorstenen och doften av nybakat.</p>
+                    <div class="world-card-decoration"></div>
+                </div>
+                <div class="world-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="world-card-icon">&#127794;</div>
+                    <h3>Den Stora Skogen</h3>
+                    <p>En magisk plats full av äventyr och mystik. Här bor många av Bamses vänner och här utspelar sig de flesta äventyren.</p>
+                    <div class="world-card-decoration"></div>
+                </div>
+                <div class="world-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="world-card-icon">&#127855;</div>
+                    <h3>Farmors Kök</h3>
+                    <p>Det hemliga laboratoriet där dunderhonungen tillverkas! Bara farmor själv känner till det magiska receptet.</p>
+                    <div class="world-card-decoration"></div>
+                </div>
+                <div class="world-card" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="world-card-icon">&#128295;</div>
+                    <h3>Skalmans Verkstad</h3>
+                    <p>Fullt med uppfinningar, instrument och böcker. Här skapas de mest fantastiska maskinerna i hela Bamsevärlden!</p>
+                    <div class="world-card-decoration"></div>
+                </div>
+            </div>
+
+            <!-- Animated scene -->
+            <div class="world-scene" data-aos="fade-up" data-aos-duration="1200">
+                <div class="world-scene-inner">
+                    <div class="scene-ground"></div>
+                    <div class="scene-house">
+                        <div class="house-body"></div>
+                        <div class="house-roof"></div>
+                        <div class="house-door"></div>
+                        <div class="house-window">
+                            <div class="window-glow"></div>
+                        </div>
+                        <div class="house-chimney">
+                            <div class="smoke smoke-1"></div>
+                            <div class="smoke smoke-2"></div>
+                            <div class="smoke smoke-3"></div>
+                        </div>
+                    </div>
+                    <div class="scene-tree scene-tree-1">
+                        <div class="tree-trunk"></div>
+                        <div class="tree-crown"></div>
+                    </div>
+                    <div class="scene-tree scene-tree-2">
+                        <div class="tree-trunk"></div>
+                        <div class="tree-crown"></div>
+                    </div>
+                    <div class="scene-flower scene-flower-1"></div>
+                    <div class="scene-flower scene-flower-2"></div>
+                    <div class="scene-flower scene-flower-3"></div>
+                    <div class="scene-butterfly" id="sceneButterfly">
+                        <div class="butterfly-wing butterfly-wing-left"></div>
+                        <div class="butterfly-wing butterfly-wing-right"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Creator Section -->
+    <section class="section section-creator" id="skaparen">
+        <div class="container">
+            <div class="hanging-sign section-sign" data-aos="swing-in">
+                <div class="sign-rope sign-rope-left"></div>
+                <div class="sign-rope sign-rope-right"></div>
+                <div class="sign-board">
+                    <h2>Skaparen</h2>
+                </div>
+            </div>
+
+            <div class="creator-content">
+                <div class="creator-portrait" data-aos="fade-right">
+                    <div class="portrait-frame">
+                        <div class="portrait-placeholder">
+                            <span>&#9997;&#65039;</span>
+                            <p>Rune Andréasson</p>
+                            <p class="portrait-years">1925 &ndash; 1999</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="creator-text" data-aos="fade-left">
+                    <h3>Rune Andréasson</h3>
+                    <p>Rune Andréasson var en svensk serieskapare och illustratör som föddes den 26 november 1925 i Lindome. Han skapade Bamse 1966, en figur som skulle bli en av Sveriges mest älskade seriekaraktärer genom tiderna.</p>
+                    <p>Andréassons vision var enkel men kraftfull: en stark hjälte som visar att <strong>den som är stark också måste vara snäll</strong>. Genom Bamse förmedlade han viktiga värderingar om vänskap, tolerans, rättvisa och empati till generationer av barn.</p>
+                    <p>Bamsetidningen startade som en bilaga till tidningen Centum 1966 och blev en egen tidning 1973. Idag har Bamse blivit ett kulturarv och en av de mest lästa serietidningarna i Sverige, med miljontals läsare genom åren.</p>
+
+                    <div class="creator-timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-year">1925</div>
+                            <div class="timeline-event">Rune Andréasson föds i Lindome</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">1966</div>
+                            <div class="timeline-event">Bamse skapas och publiceras första gången</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">1973</div>
+                            <div class="timeline-event">Bamse blir en egen tidning</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">1999</div>
+                            <div class="timeline-event">Rune Andréasson går bort, arvet lever vidare</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Section -->
+    <section class="section section-quote">
+        <div class="container">
+            <blockquote class="bamse-quote" data-aos="zoom-in">
+                <div class="quote-marks">&ldquo;</div>
+                <p>Den som är stark måste också vara snäll</p>
+                <footer>&mdash; Bamse</footer>
+            </blockquote>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-forest">
+            <svg viewBox="0 0 1440 200" preserveAspectRatio="none">
+                <path d="M0,200 L0,100 Q40,50 80,80 Q120,20 160,70 Q200,10 240,60 Q280,20 320,70 Q360,0 400,60 Q440,30 480,80 Q520,10 560,60 Q600,30 640,80 Q680,10 720,60 Q760,20 800,70 Q840,0 880,60 Q920,30 960,80 Q1000,10 1040,60 Q1080,20 1120,70 Q1160,0 1200,60 Q1240,30 1280,80 Q1320,10 1360,60 Q1400,30 1440,70 L1440,200 Z" fill="#1a3a1a"/>
+            </svg>
+        </div>
+        <div class="footer-content">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-col">
+                        <h4>Bamse Fan Sida</h4>
+                        <p>En hyllning till Bamse och Rune Andréassons fantastiska serievärld. Denna sida är skapad av fans, för fans.</p>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Snabblänkar</h4>
+                        <ul>
+                            <li><a href="#hero">Hem</a></li>
+                            <li><a href="#om-bamse">Om Bamse</a></li>
+                            <li><a href="#karaktarer">Karaktärer</a></li>
+                            <li><a href="#aventyr">Äventyr</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Utforska</h4>
+                        <ul>
+                            <li><a href="#varld">Bamsevärlden</a></li>
+                            <li><a href="#skaparen">Skaparen</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>Fansida skapad med &#128152; | Bamse &copy; Bamse Förlaget | Skapad av Rune Andréasson</p>
+                    <p class="footer-disclaimer">Detta är en inofficiell fansida. Alla rättigheter tillhör respektive ägare.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top -->
+    <button class="back-to-top" id="backToTop" aria-label="Tillbaka till toppen">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
