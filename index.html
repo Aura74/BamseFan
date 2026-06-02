@@ -5,10 +5,42 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bamse - Världens Starkaste Björn | Fan Sida</title>
     <meta name="description" content="En fansida tillägnad Bamse, världens starkaste björn, skapad av Rune Andréasson. Utforska karaktärer, äventyr och Bamsevärlden!">
+    <meta name="theme-color" content="#F5C518">
+
+    <!-- Favicon (inline honey-gold paw) -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='62' r='26' fill='%238B6914'/%3E%3Ccircle cx='30' cy='34' r='10' fill='%23D4A017'/%3E%3Ccircle cx='50' cy='26' r='10' fill='%23D4A017'/%3E%3Ccircle cx='70' cy='34' r='10' fill='%23D4A017'/%3E%3C/svg%3E">
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Bamse – Världens Starkaste Björn">
+    <meta property="og:description" content="En magisk fansida tillägnad Bamse och Rune Andréassons underbara serievärld.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=70">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Theme + performance mode before paint (no flash) -->
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('theme');
+                if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+
+                var p = localStorage.getItem('bamse:perfMode');
+                if (!p) {
+                    var lite = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
+                               (navigator.deviceMemory && navigator.deviceMemory <= 4) ||
+                               (navigator.connection && navigator.connection.saveData);
+                    p = lite ? 'lite' : 'standard';
+                }
+                if (p === 'lite') document.documentElement.setAttribute('data-perf', 'lite');
+            } catch (e) {}
+        })();
+    </script>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
 
     <!-- Swiper.js CSS -->
@@ -21,8 +53,32 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <!-- Scroll progress -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
     <!-- Floating particles container -->
     <div id="particles-container" aria-hidden="true"></div>
+
+    <!-- Floating controls: theme + performance -->
+    <div class="control-stack">
+        <button class="control-btn" id="themeToggle" aria-label="Växla mellan dag- och kvällsläge" title="Dag / Kväll">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.2" y1="4.2" x2="5.6" y2="5.6"></line><line x1="18.4" y1="18.4" x2="19.8" y2="19.8"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.2" y1="19.8" x2="5.6" y2="18.4"></line><line x1="18.4" y1="5.6" x2="19.8" y2="4.2"></line>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"></path>
+            </svg>
+        </button>
+        <button class="control-btn" id="perfToggle" aria-label="Växla prestandaläge (lätt/standard)" title="Prestandaläge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+        </button>
+    </div>
 
     <!-- Navigation -->
     <nav class="navbar" id="navbar">
@@ -40,6 +96,7 @@
                 <li><a href="#karaktarer">Karaktärer</a></li>
                 <li><a href="#aventyr">Äventyr</a></li>
                 <li><a href="#varld">Bamsevärlden</a></li>
+                <li><a href="#galleri">Galleri</a></li>
                 <li><a href="#skaparen">Skaparen</a></li>
             </ul>
         </div>
@@ -47,6 +104,7 @@
 
     <!-- Hero Section -->
     <header class="hero" id="hero">
+        <div class="hero-photo" aria-hidden="true"></div>
         <div class="hero-sky">
             <div class="cloud cloud-1"></div>
             <div class="cloud cloud-2"></div>
@@ -511,6 +569,54 @@
         </div>
     </section>
 
+    <!-- Gallery Section -->
+    <section class="section section-gallery" id="galleri">
+        <div class="container">
+            <div class="hanging-sign section-sign" data-aos="swing-in">
+                <div class="sign-rope sign-rope-left"></div>
+                <div class="sign-rope sign-rope-right"></div>
+                <div class="sign-board">
+                    <h2>Bamsevärldens Natur</h2>
+                </div>
+            </div>
+
+            <p class="gallery-intro" data-aos="fade-up">Den svenska skogen, solen och honungen som inspirerat Bamsevärlden i över ett halvt sekel. Klicka på en bild för att se den större.</p>
+
+            <div class="gallery-grid" id="galleryGrid">
+                <figure class="gallery-item wide" data-aos="fade-up" tabindex="0"
+                    data-full="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1600&q=80" data-caption="Solljus genom den djupa skogen">
+                    <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=700&q=70" alt="Solljus som silar genom höga skogsträd" loading="lazy">
+                    <figcaption class="gallery-item-caption">Den djupa skogen</figcaption>
+                </figure>
+                <figure class="gallery-item tall" data-aos="fade-up" data-aos-delay="80" tabindex="0"
+                    data-full="https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=1200&q=80" data-caption="Gyllene honungskaka">
+                    <img src="https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=600&q=70" alt="Närbild på gyllene honungskaka" loading="lazy">
+                    <figcaption class="gallery-item-caption">Dunderhonung</figcaption>
+                </figure>
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="160" tabindex="0"
+                    data-full="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1400&q=80" data-caption="Gyllene ängar i sommarljus">
+                    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=600&q=70" alt="Gyllene gräsäng i solnedgång" loading="lazy">
+                    <figcaption class="gallery-item-caption">Sommaräng</figcaption>
+                </figure>
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="240" tabindex="0"
+                    data-full="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1400&q=80" data-caption="Dimmig skogssjö i gryningen">
+                    <img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=600&q=70" alt="Dimmig skog speglad i en lugn sjö" loading="lazy">
+                    <figcaption class="gallery-item-caption">Skogssjön</figcaption>
+                </figure>
+                <figure class="gallery-item tall" data-aos="fade-up" data-aos-delay="120" tabindex="0"
+                    data-full="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1400&q=80" data-caption="Bergslandskap i kvällsljus">
+                    <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=600&q=70" alt="Bergslandskap badat i gyllene kvällsljus" loading="lazy">
+                    <figcaption class="gallery-item-caption">Kvällsljus</figcaption>
+                </figure>
+                <figure class="gallery-item wide" data-aos="fade-up" data-aos-delay="200" tabindex="0"
+                    data-full="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=1600&q=80" data-caption="Stjärnhimmel över skogen – god natt!">
+                    <img src="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=700&q=70" alt="Stjärnklar natthimmel över silhuett av skog" loading="lazy">
+                    <figcaption class="gallery-item-caption">Stjärnhimlen</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
     <!-- Creator Section -->
     <section class="section section-creator" id="skaparen">
         <div class="container">
@@ -572,6 +678,22 @@
         </div>
     </section>
 
+    <!-- Newsletter Section -->
+    <section class="section-newsletter">
+        <div class="container">
+            <div class="newsletter-inner" data-aos="zoom-in">
+                <span class="news-emoji" aria-hidden="true">&#128238;</span>
+                <h2>Få post från skogen</h2>
+                <p>Anmäl dig så hör vi av oss när det finns nytt från Bamsevärlden. Inget krångel &ndash; bara honungssöta nyheter.</p>
+                <form class="newsletter-form" id="newsletterForm" novalidate>
+                    <input type="email" id="newsletterEmail" placeholder="din@epost.se" aria-label="E-postadress" required>
+                    <button type="submit">Prenumerera</button>
+                </form>
+                <p class="newsletter-note" id="newsletterNote" role="status" aria-live="polite"></p>
+            </div>
+        </div>
+    </section>
+
     <!-- Footer -->
     <footer class="site-footer">
         <div class="footer-forest">
@@ -599,6 +721,7 @@
                         <h4>Utforska</h4>
                         <ul>
                             <li><a href="#varld">Bamsevärlden</a></li>
+                            <li><a href="#galleri">Galleri</a></li>
                             <li><a href="#skaparen">Skaparen</a></li>
                         </ul>
                     </div>
@@ -611,6 +734,15 @@
         </div>
     </footer>
 
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Bildvisning">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Stäng">&times;</button>
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Föregående bild">&#8249;</button>
+        <img class="lightbox-img" id="lightboxImg" src="" alt="">
+        <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Nästa bild">&#8250;</button>
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+
     <!-- Back to top -->
     <button class="back-to-top" id="backToTop" aria-label="Tillbaka till toppen">
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -619,6 +751,7 @@
     </button>
 
     <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
     <script src="js/main.js"></script>

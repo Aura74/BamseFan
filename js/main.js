@@ -3,8 +3,14 @@
    Animations, interactions, and magic!
    ============================================ */
 
+// Shared state
+let lenis = null;
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isLite = () => document.documentElement.getAttribute('data-perf') === 'lite';
+
 document.addEventListener('DOMContentLoaded', () => {
     // Initialize all modules
+    initLenis();
     initAOS();
     initSwiper();
     initNavbar();
@@ -12,7 +18,29 @@ document.addEventListener('DOMContentLoaded', () => {
     initSmoothScroll();
     initBackToTop();
     initParallax();
+    initThemeToggle();
+    initPerfToggle();
+    initScrollProgress();
+    initGallery();
+    initNewsletter();
 });
+
+/* ---------- Lenis Smooth Scroll ---------- */
+function initLenis() {
+    if (prefersReducedMotion || isLite() || typeof Lenis === 'undefined') return;
+
+    lenis = new Lenis({
+        duration: 1.1,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true
+    });
+
+    function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+}
 
 /* ---------- AOS (Animate On Scroll) ---------- */
 function initAOS() {
@@ -21,7 +49,7 @@ function initAOS() {
         easing: 'ease-out-cubic',
         once: true,
         offset: 80,
-        disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        disable: prefersReducedMotion || isLite()
     });
 }
 
@@ -115,7 +143,7 @@ function initNavbar() {
 
 /* ---------- Floating Particles ---------- */
 function initParticles() {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (prefersReducedMotion || isLite()) return;
 
     const container = document.getElementById('particles-container');
     const particleTypes = ['particle-leaf', 'particle-honey', 'particle-star'];
@@ -189,12 +217,12 @@ function initSmoothScroll() {
 
             if (target) {
                 const offset = 70; // Account for fixed navbar
-                const targetPosition = target.getBoundingClientRect().top + window.scrollY - offset;
-
-                window.scrollTo({
-                    top: targetPosition,
-                    behavior: 'smooth'
-                });
+                if (lenis) {
+                    lenis.scrollTo(target, { offset: -offset });
+                } else {
+                    const targetPosition = target.getBoundingClientRect().top + window.scrollY - offset;
+                    window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+                }
             }
         });
     });
@@ -209,13 +237,158 @@ function initBackToTop() {
     }, { passive: true });
 
     btn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (lenis) {
+            lenis.scrollTo(0);
+        } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    });
+}
+
+/* ---------- Theme toggle (Dag / Kväll) ---------- */
+function initThemeToggle() {
+    const btn = document.getElementById('themeToggle');
+    if (!btn) return;
+
+    btn.addEventListener('click', () => {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+            document.documentElement.removeAttribute('data-theme');
+            localStorage.setItem('theme', 'light');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', 'dark');
+        }
+    });
+}
+
+/* ---------- Performance mode toggle (Standard / Lätt) ---------- */
+function initPerfToggle() {
+    const btn = document.getElementById('perfToggle');
+    if (!btn) return;
+
+    const sync = () => {
+        const lite = isLite();
+        btn.classList.toggle('active', lite);
+        btn.title = lite ? 'Prestandaläge: Lätt' : 'Prestandaläge: Standard';
+    };
+    sync();
+
+    btn.addEventListener('click', () => {
+        if (isLite()) {
+            document.documentElement.removeAttribute('data-perf');
+            localStorage.setItem('bamse:perfMode', 'standard');
+        } else {
+            document.documentElement.setAttribute('data-perf', 'lite');
+            localStorage.setItem('bamse:perfMode', 'lite');
+        }
+        sync();
+        // Reload so heavy modules (Lenis/particles) re-evaluate cleanly
+        location.reload();
+    });
+}
+
+/* ---------- Scroll progress bar ---------- */
+function initScrollProgress() {
+    const bar = document.getElementById('scrollProgress');
+    if (!bar) return;
+
+    const update = () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        bar.style.width = pct + '%';
+    };
+
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+}
+
+/* ---------- Gallery + Lightbox ---------- */
+function initGallery() {
+    const grid = document.getElementById('galleryGrid');
+    const lightbox = document.getElementById('lightbox');
+    if (!grid || !lightbox) return;
+
+    const img = document.getElementById('lightboxImg');
+    const caption = document.getElementById('lightboxCaption');
+    const closeBtn = document.getElementById('lightboxClose');
+    const prevBtn = document.getElementById('lightboxPrev');
+    const nextBtn = document.getElementById('lightboxNext');
+    const items = Array.from(grid.querySelectorAll('.gallery-item'));
+    let current = 0;
+
+    function show(i) {
+        current = (i + items.length) % items.length;
+        const el = items[current];
+        img.src = el.dataset.full;
+        img.alt = el.querySelector('img')?.alt || '';
+        caption.textContent = el.dataset.caption || '';
+    }
+
+    function open(i) {
+        show(i);
+        lightbox.classList.add('open');
+        if (lenis) lenis.stop();
+        document.body.style.overflow = 'hidden';
+        closeBtn.focus();
+    }
+
+    function close() {
+        lightbox.classList.remove('open');
+        if (lenis) lenis.start();
+        document.body.style.overflow = '';
+    }
+
+    items.forEach((el, i) => {
+        el.addEventListener('click', () => open(i));
+        el.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); }
+        });
+    });
+
+    closeBtn.addEventListener('click', close);
+    prevBtn.addEventListener('click', () => show(current - 1));
+    nextBtn.addEventListener('click', () => show(current + 1));
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) close(); });
+
+    document.addEventListener('keydown', (e) => {
+        if (!lightbox.classList.contains('open')) return;
+        if (e.key === 'Escape') close();
+        else if (e.key === 'ArrowLeft') show(current - 1);
+        else if (e.key === 'ArrowRight') show(current + 1);
+    });
+}
+
+/* ---------- Newsletter (demo stub) ---------- */
+function initNewsletter() {
+    const form = document.getElementById('newsletterForm');
+    if (!form) return;
+
+    const input = document.getElementById('newsletterEmail');
+    const note = document.getElementById('newsletterNote');
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const value = input.value.trim();
+        const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+
+        if (!valid) {
+            note.textContent = 'Oj! Kontrollera e-postadressen och försök igen.';
+            note.style.color = '#FFCDD2';
+            input.focus();
+            return;
+        }
+
+        note.textContent = 'Tack! Du är anmäld (demo – ingen e-post skickas).';
+        note.style.color = '';
+        form.reset();
     });
 }
 
 /* ---------- Parallax Effects ---------- */
 function initParallax() {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (prefersReducedMotion || isLite()) return;
 
     const hero = document.querySelector('.hero');
     const sun = document.querySelector('.sun');
