@@ -1,89 +1,123 @@
 /* ============================================
-   BAMSE FAN SIDA - Main JavaScript
-   Animations, interactions, and magic!
+   TRÄ & TASS — Main JavaScript
    ============================================ */
 
-// Shared state
 let lenis = null;
+let newsSwiper = null;
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isLite = () => document.documentElement.getAttribute('data-perf') === 'lite';
+const FAV_KEY = 'tt:favorites';
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Initialize all modules
+    initSplitText();      // before AOS so it can release the H1
     initLenis();
     initAOS();
+    renderCarousel();     // build slides before Swiper inits
     initSwiper();
     initNavbar();
-    initParticles();
     initSmoothScroll();
     initBackToTop();
-    initParallax();
     initThemeToggle();
     initPerfToggle();
     initScrollProgress();
     initGallery();
     initNewsletter();
+    initProducts();       // catalog-driven grid + filters
+    initFavorites();      // count, panel, fav toggles
+    initQuickView();
+    renderRecent();
+    initShowAll();        // categories collapse only
+    initFooterAccordion();
+    initHeroParallax();
+    initMagnetic();
+    initShapes();
+    initSEO();
+    setYear();
 });
 
-/* ---------- Lenis Smooth Scroll ---------- */
+/* ---------- Footer accordion (mobile) ---------- */
+function initFooterAccordion() {
+    const toggles = document.querySelectorAll('.footer-toggle');
+    if (!toggles.length) return;
+    const mq = window.matchMedia('(max-width: 768px)');
+
+    const syncAria = () => toggles.forEach(btn => {
+        const col = btn.closest('.footer-col');
+        btn.setAttribute('aria-expanded', String(!mq.matches || col.classList.contains('open')));
+    });
+
+    toggles.forEach(btn => {
+        btn.addEventListener('click', () => {
+            if (!mq.matches) return; // desktop: columns always open
+            const col = btn.closest('.footer-col');
+            const open = col.classList.toggle('open');
+            btn.setAttribute('aria-expanded', String(open));
+        });
+    });
+
+    syncAria();
+    if (mq.addEventListener) mq.addEventListener('change', syncAria);
+}
+
+/* ---------- Show-all (mobile) — two-way toggle, keeps focus & aria in sync ---------- */
+function initShowAll() {
+    document.querySelectorAll('.show-all').forEach(btn => {
+        const grid = document.getElementById(btn.dataset.target);
+        if (!grid) return;
+        const moreLabel = btn.textContent.trim();
+        const lessLabel = moreLabel.replace('Visa alla', 'Visa färre');
+        btn.addEventListener('click', () => {
+            const collapsed = grid.classList.toggle('mobile-collapsed');
+            if (!collapsed) {
+                // Reveal items whose AOS reveal never fired while hidden
+                grid.querySelectorAll('[data-aos]').forEach(el => el.classList.add('aos-animate'));
+            }
+            btn.setAttribute('aria-expanded', String(!collapsed));
+            btn.textContent = collapsed ? moreLabel : lessLabel;
+        });
+    });
+}
+
+/* ---------- Lenis ---------- */
 function initLenis() {
     if (prefersReducedMotion || isLite() || typeof Lenis === 'undefined') return;
-
     lenis = new Lenis({
         duration: 1.1,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         smoothWheel: true
     });
-
-    function raf(time) {
-        lenis.raf(time);
-        requestAnimationFrame(raf);
-    }
+    function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
     requestAnimationFrame(raf);
 }
 
-/* ---------- AOS (Animate On Scroll) ---------- */
+/* ---------- AOS ---------- */
 function initAOS() {
+    if (typeof AOS === 'undefined') return;
     AOS.init({
-        duration: 800,
+        duration: 750,
         easing: 'ease-out-cubic',
         once: true,
-        offset: 80,
+        offset: 70,
         disable: prefersReducedMotion || isLite()
     });
 }
 
-/* ---------- Swiper Carousel ---------- */
+/* ---------- Swiper ---------- */
 function initSwiper() {
-    new Swiper('.adventures-swiper', {
+    if (typeof Swiper === 'undefined') return;
+    newsSwiper = new Swiper('.news-swiper', {
         slidesPerView: 1,
         spaceBetween: 24,
         loop: true,
-        autoplay: {
-            delay: 5000,
-            disableOnInteraction: false,
-            pauseOnMouseEnter: true
-        },
-        pagination: {
-            el: '.swiper-pagination',
-            clickable: true
-        },
-        navigation: {
-            nextEl: '.swiper-button-next',
-            prevEl: '.swiper-button-prev'
-        },
+        autoplay: isLite() ? false : { delay: 4500, disableOnInteraction: false, pauseOnMouseEnter: true },
+        pagination: { el: '.news-pagination', clickable: true },
+        navigation: { nextEl: '.news-next', prevEl: '.news-prev' },
+        keyboard: { enabled: true, onlyInViewport: true },
         breakpoints: {
-            640: {
-                slidesPerView: 2,
-                spaceBetween: 24
-            },
-            1024: {
-                slidesPerView: 3,
-                spaceBetween: 30
-            }
+            640: { slidesPerView: 2, spaceBetween: 24 },
+            1024: { slidesPerView: 3, spaceBetween: 28 }
         },
-        grabCursor: true,
-        effect: 'slide'
+        grabCursor: true
     });
 }
 
@@ -92,214 +126,96 @@ function initNavbar() {
     const navbar = document.getElementById('navbar');
     const navToggle = document.getElementById('navToggle');
     const navLinks = document.getElementById('navLinks');
+    if (!navbar || !navToggle || !navLinks) return;
     const links = navLinks.querySelectorAll('a');
 
-    // Scroll effect
-    let lastScroll = 0;
-    const handleScroll = () => {
-        const currentScroll = window.scrollY;
-        navbar.classList.toggle('scrolled', currentScroll > 80);
-        lastScroll = currentScroll;
-    };
-
+    const handleScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 30);
     window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll(); // Check initial state
+    handleScroll();
 
-    // Mobile menu toggle
     navToggle.addEventListener('click', () => {
-        navToggle.classList.toggle('active');
-        navLinks.classList.toggle('active');
-        document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
+        const open = navLinks.classList.toggle('active');
+        navToggle.classList.toggle('active', open);
+        navToggle.setAttribute('aria-expanded', String(open));
+        document.body.style.overflow = open ? 'hidden' : '';
     });
 
-    // Close mobile menu on link click
-    links.forEach(link => {
-        link.addEventListener('click', () => {
-            navToggle.classList.remove('active');
-            navLinks.classList.remove('active');
-            document.body.style.overflow = '';
-        });
-    });
+    links.forEach(link => link.addEventListener('click', () => {
+        navToggle.classList.remove('active');
+        navLinks.classList.remove('active');
+        navToggle.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+    }));
 
-    // Active link tracking
     const sections = document.querySelectorAll('section[id], header[id]');
-    const observerOptions = {
-        rootMargin: '-20% 0px -70% 0px'
-    };
-
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 const id = entry.target.id;
-                links.forEach(link => {
-                    link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
-                });
+                links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === `#${id}`));
             }
         });
-    }, observerOptions);
-
-    sections.forEach(section => observer.observe(section));
+    }, { rootMargin: '-25% 0px -70% 0px' });
+    sections.forEach(s => observer.observe(s));
 }
 
-/* ---------- Floating Particles ---------- */
-function initParticles() {
-    if (prefersReducedMotion || isLite()) return;
-
-    const container = document.getElementById('particles-container');
-    const particleTypes = ['particle-leaf', 'particle-honey', 'particle-star'];
-    const maxParticles = 15;
-    let activeParticles = 0;
-
-    function createParticle() {
-        if (activeParticles >= maxParticles) return;
-
-        const particle = document.createElement('div');
-        const type = particleTypes[Math.floor(Math.random() * particleTypes.length)];
-        particle.className = `particle ${type}`;
-
-        // Random start position at the top
-        const startX = Math.random() * window.innerWidth;
-        particle.style.left = `${startX}px`;
-        particle.style.top = '-20px';
-
-        container.appendChild(particle);
-        activeParticles++;
-
-        // Animate the particle
-        const duration = 6000 + Math.random() * 8000;
-        const drift = (Math.random() - 0.5) * 200;
-        const rotation = Math.random() * 720 - 360;
-
-        const animation = particle.animate([
-            {
-                transform: `translate(0, 0) rotate(0deg)`,
-                opacity: 0
-            },
-            {
-                opacity: 0.7,
-                offset: 0.1
-            },
-            {
-                opacity: 0.7,
-                offset: 0.8
-            },
-            {
-                transform: `translate(${drift}px, ${window.innerHeight + 40}px) rotate(${rotation}deg)`,
-                opacity: 0
-            }
-        ], {
-            duration,
-            easing: 'linear'
-        });
-
-        animation.onfinish = () => {
-            particle.remove();
-            activeParticles--;
-        };
-    }
-
-    // Spawn particles periodically
-    setInterval(createParticle, 800);
-
-    // Create a few initial particles
-    for (let i = 0; i < 5; i++) {
-        setTimeout(createParticle, i * 300);
-    }
-}
-
-/* ---------- Smooth Scroll ---------- */
+/* ---------- Smooth scroll ---------- */
 function initSmoothScroll() {
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', (e) => {
+            const id = anchor.getAttribute('href');
+            if (id === '#' || id.length < 2) return;
+            const target = document.querySelector(id);
+            if (!target) return;
             e.preventDefault();
-            const targetId = anchor.getAttribute('href');
-            const target = document.querySelector(targetId);
-
-            if (target) {
-                const offset = 70; // Account for fixed navbar
-                if (lenis) {
-                    lenis.scrollTo(target, { offset: -offset });
-                } else {
-                    const targetPosition = target.getBoundingClientRect().top + window.scrollY - offset;
-                    window.scrollTo({ top: targetPosition, behavior: 'smooth' });
-                }
-            }
+            const offset = 70;
+            if (lenis) lenis.scrollTo(target, { offset: -offset });
+            else window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - offset, behavior: 'smooth' });
         });
     });
 }
 
-/* ---------- Back to Top ---------- */
+/* ---------- Back to top ---------- */
 function initBackToTop() {
     const btn = document.getElementById('backToTop');
-
-    window.addEventListener('scroll', () => {
-        btn.classList.toggle('visible', window.scrollY > 500);
-    }, { passive: true });
-
-    btn.addEventListener('click', () => {
-        if (lenis) {
-            lenis.scrollTo(0);
-        } else {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-    });
+    if (!btn) return;
+    window.addEventListener('scroll', () => btn.classList.toggle('visible', window.scrollY > 500), { passive: true });
+    btn.addEventListener('click', () => { if (lenis) lenis.scrollTo(0); else window.scrollTo({ top: 0, behavior: 'smooth' }); });
 }
 
-/* ---------- Theme toggle (Dag / Kväll) ---------- */
+/* ---------- Theme toggle ---------- */
 function initThemeToggle() {
     const btn = document.getElementById('themeToggle');
     if (!btn) return;
-
     btn.addEventListener('click', () => {
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        if (isDark) {
-            document.documentElement.removeAttribute('data-theme');
-            localStorage.setItem('theme', 'light');
-        } else {
-            document.documentElement.setAttribute('data-theme', 'dark');
-            localStorage.setItem('theme', 'dark');
-        }
+        if (isDark) { document.documentElement.removeAttribute('data-theme'); localStorage.setItem('theme', 'light'); }
+        else { document.documentElement.setAttribute('data-theme', 'dark'); localStorage.setItem('theme', 'dark'); }
     });
 }
 
-/* ---------- Performance mode toggle (Standard / Lätt) ---------- */
+/* ---------- Perf toggle ---------- */
 function initPerfToggle() {
     const btn = document.getElementById('perfToggle');
     if (!btn) return;
-
-    const sync = () => {
-        const lite = isLite();
-        btn.classList.toggle('active', lite);
-        btn.title = lite ? 'Prestandaläge: Lätt' : 'Prestandaläge: Standard';
-    };
+    const sync = () => { const lite = isLite(); btn.classList.toggle('active', lite); btn.title = lite ? 'Prestandaläge: Lätt' : 'Prestandaläge: Standard'; };
     sync();
-
     btn.addEventListener('click', () => {
-        if (isLite()) {
-            document.documentElement.removeAttribute('data-perf');
-            localStorage.setItem('bamse:perfMode', 'standard');
-        } else {
-            document.documentElement.setAttribute('data-perf', 'lite');
-            localStorage.setItem('bamse:perfMode', 'lite');
-        }
+        if (isLite()) { document.documentElement.removeAttribute('data-perf'); localStorage.setItem('tt:perfMode', 'standard'); }
+        else { document.documentElement.setAttribute('data-perf', 'lite'); localStorage.setItem('tt:perfMode', 'lite'); }
         sync();
-        // Reload so heavy modules (Lenis/particles) re-evaluate cleanly
         location.reload();
     });
 }
 
-/* ---------- Scroll progress bar ---------- */
+/* ---------- Scroll progress ---------- */
 function initScrollProgress() {
     const bar = document.getElementById('scrollProgress');
     if (!bar) return;
-
     const update = () => {
-        const scrollTop = window.scrollY;
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-        bar.style.width = pct + '%';
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
     };
-
     window.addEventListener('scroll', update, { passive: true });
     update();
 }
@@ -325,33 +241,17 @@ function initGallery() {
         img.alt = el.querySelector('img')?.alt || '';
         caption.textContent = el.dataset.caption || '';
     }
-
-    function open(i) {
-        show(i);
-        lightbox.classList.add('open');
-        if (lenis) lenis.stop();
-        document.body.style.overflow = 'hidden';
-        closeBtn.focus();
-    }
-
-    function close() {
-        lightbox.classList.remove('open');
-        if (lenis) lenis.start();
-        document.body.style.overflow = '';
-    }
+    function open(i) { show(i); lightbox.classList.add('open'); if (lenis) lenis.stop(); if (newsSwiper && newsSwiper.keyboard) newsSwiper.keyboard.disable(); document.body.style.overflow = 'hidden'; closeBtn.focus(); }
+    function close() { lightbox.classList.remove('open'); if (lenis) lenis.start(); if (newsSwiper && newsSwiper.keyboard) newsSwiper.keyboard.enable(); document.body.style.overflow = ''; }
 
     items.forEach((el, i) => {
         el.addEventListener('click', () => open(i));
-        el.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); }
-        });
+        el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); } });
     });
-
     closeBtn.addEventListener('click', close);
     prevBtn.addEventListener('click', () => show(current - 1));
     nextBtn.addEventListener('click', () => show(current + 1));
     lightbox.addEventListener('click', (e) => { if (e.target === lightbox) close(); });
-
     document.addEventListener('keydown', (e) => {
         if (!lightbox.classList.contains('open')) return;
         if (e.key === 'Escape') close();
@@ -364,209 +264,393 @@ function initGallery() {
 function initNewsletter() {
     const form = document.getElementById('newsletterForm');
     if (!form) return;
-
     const input = document.getElementById('newsletterEmail');
     const note = document.getElementById('newsletterNote');
-
     form.addEventListener('submit', (e) => {
         e.preventDefault();
-        const value = input.value.trim();
-        const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-
-        if (!valid) {
-            note.textContent = 'Oj! Kontrollera e-postadressen och försök igen.';
-            note.style.color = '#FFCDD2';
-            input.focus();
-            return;
-        }
-
-        note.textContent = 'Tack! Du är anmäld (demo – ingen e-post skickas).';
+        const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim());
+        if (!valid) { note.textContent = 'Kontrollera e-postadressen och försök igen.'; note.style.color = '#ffd9d4'; input.focus(); return; }
+        note.textContent = 'Tack! Din rabattkod skickas (demo – ingen e-post går iväg).';
         note.style.color = '';
         form.reset();
     });
 }
 
-/* ---------- Parallax Effects ---------- */
-function initParallax() {
-    if (prefersReducedMotion || isLite()) return;
+/* ============================================
+   PRODUCT EXPERIENCE — catalog, filters,
+   quick-view, favorites, recently viewed, polish
+   ============================================ */
+const RECENT_KEY = 'tt:recent';
+function loadJSON(k, def) { try { return JSON.parse(localStorage.getItem(k)) || def; } catch (e) { return def; } }
+function saveJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 
-    const hero = document.querySelector('.hero');
-    const sun = document.querySelector('.sun');
-    const sunRays = document.querySelector('.sun-rays');
-    const clouds = document.querySelectorAll('.cloud');
-    const bee = document.getElementById('heroBee');
+const IMG = {
+    teddy: '1559454403-b8fb88521f11', trainTeal: '1558877385-81a1c7e67d72', trainTrack: '1596461404969-9ae70f2830c1',
+    boats: '1560859251-d563a49c5e4a', abc: '1535572290543-960a8046f5af', bricks: '1587654780291-39c9404d746b',
+    pencils: '1513542789411-b6a5d4f31634', flatlay: '1545558014-8692077e9b5c', baby: '1515488042361-ee00e0ddd4e4',
+    parent: '1492725764893-90b379c2b6e7', kids: '1502086223501-7ea6ecd79368', paint: '1503454537195-1dcabb73ffb9'
+};
+const uimg = (id, w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=70`;
+const CAT_LABELS = { mjukisdjur: 'Mjukisdjur', traleksaker: 'Träleksaker', pedagogiskt: 'Pedagogiskt', bygg: 'Bygg & konstruktion', pyssel: 'Pyssel & skapande', baby: 'Baby & småbarn' };
+const AGE_LABELS = { '0-1': '0–1 år', '1-3': '1–3 år', '3-6': '3–6 år' };
+const BADGE_LABELS = { bast: 'Bästsäljare', ny: 'Nyhet', eko: 'Eko', fsc: 'FSC' };
 
-    let ticking = false;
+const PRODUCTS = [
+    { id: 'teddy', name: 'Teddy Klassisk', cat: 'mjukisdjur', age: '0-1', price: 'Från 249 kr', material: 'ekologisk bomull', badges: ['bast', 'eko'], news: false, imgs: [IMG.teddy, IMG.baby, IMG.flatlay], desc: 'En mjuk klassiker i ekologisk bomull, sydd för att kramas tusen gånger om.' },
+    { id: 'tagbana', name: 'Tågbana Skogen', cat: 'traleksaker', age: '3-6', price: 'Från 599 kr', material: 'FSC-bok', badges: ['fsc'], news: true, imgs: [IMG.trainTrack, IMG.trainTeal, IMG.kids], desc: 'En komplett tågbana i massiv bok med räls, broar och handmålade detaljer.' },
+    { id: 'abc', name: 'ABC-klossar', cat: 'pedagogiskt', age: '1-3', price: 'Från 329 kr', material: 'vattenbaserad färg', badges: ['ny', 'fsc'], news: true, imgs: [IMG.abc, IMG.bricks, IMG.baby], desc: 'Klassiska bokstavsklossar som tränar fingerfärdighet, språk och fantasi.' },
+    { id: 'batar', name: 'Segelbåtar i trä', cat: 'traleksaker', age: '3-6', price: 'Från 199 kr', material: 'oljad bok', badges: ['fsc'], news: true, imgs: [IMG.boats, IMG.trainTeal, IMG.kids], desc: 'Tre badvänliga segelbåtar med figurer – lika fina i badkaret som på hyllan.' },
+    { id: 'bygg', name: 'Byggklossar 200-pack', cat: 'bygg', age: '3-6', price: 'Från 449 kr', material: 'blandade material', badges: ['bast'], news: true, imgs: [IMG.bricks, IMG.flatlay, IMG.abc], desc: '200 färgglada klossar för timmar av bygglek och kreativ problemlösning.' },
+    { id: 'pennor', name: 'Färgpennor 24-pack', cat: 'pyssel', age: '3-6', price: 'Från 149 kr', material: 'ofarlig färg', badges: ['eko'], news: false, imgs: [IMG.pencils, IMG.paint, IMG.flatlay], desc: 'Mjuka, klara färgpennor i 24 nyanser – perfekta för stora konstprojekt.' },
+    { id: 'nalle', name: 'Nalle Lillebror', cat: 'mjukisdjur', age: '0-1', price: 'Från 199 kr', material: 'återvunnen fyllning', badges: ['ny'], news: true, imgs: [IMG.teddy, IMG.parent, IMG.baby], desc: 'En liten mjukiskompis i lagom storlek för de allra minsta händerna.' },
+    { id: 'mix', name: 'Lekkorg Klassiker', cat: 'baby', age: '0-1', price: 'Från 399 kr', material: 'blandat', badges: ['bast'], news: true, imgs: [IMG.flatlay, IMG.baby, IMG.teddy], desc: 'En noga sammansatt korg med de första leksakerna – allt i ett.' },
+    { id: 'tagset', name: 'Tågset Pastell', cat: 'traleksaker', age: '1-3', price: 'Från 549 kr', material: 'FSC-bok', badges: ['ny', 'fsc'], news: true, imgs: [IMG.trainTeal, IMG.trainTrack, IMG.kids], desc: 'Ett pastellfärgat tågset i trä som växer med barnet.' },
+    { id: 'stav', name: 'Stavklossar Stor', cat: 'pedagogiskt', age: '1-3', price: 'Från 379 kr', material: 'oljad bok', badges: ['fsc'], news: true, imgs: [IMG.abc, IMG.bricks, IMG.baby], desc: 'Stapla, sortera och räkna – pedagogisk lek som känns som ren glädje.' },
+    { id: 'kritor', name: 'Kritor Regnbåge', cat: 'pyssel', age: '3-6', price: 'Från 129 kr', material: 'bivax', badges: ['eko', 'ny'], news: true, imgs: [IMG.pencils, IMG.paint, IMG.flatlay], desc: 'Tjocka bivaxkritor i regnbågens färger med skönt grepp för små nävar.' },
+    { id: 'fordon', name: 'Träfordon 5-pack', cat: 'bygg', age: '1-3', price: 'Från 299 kr', material: 'FSC-bok', badges: ['fsc', 'ny'], news: true, imgs: [IMG.trainTeal, IMG.flatlay, IMG.trainTrack], desc: 'Fem robusta träfordon med rullande hjul – byggda för garaget och sandlådan.' }
+];
+const byId = (id) => PRODUCTS.find(p => p.id === id);
 
-    function updateParallax() {
-        const scrollY = window.scrollY;
-        const heroHeight = hero ? hero.offsetHeight : 0;
+function productCard(p, flat) {
+    const tag = (p.badges && p.badges.length) ? `<span class="product-tag tag--${p.badges[0]}">${BADGE_LABELS[p.badges[0]]}</span>` : '';
+    return `<article class="product${flat ? ' product--flat' : ''}" data-id="${p.id}">
+        <div class="product-media">
+            <img src="${uimg(p.imgs[0], 600)}" alt="${p.name}" loading="lazy">
+            <button class="fav" type="button" data-id="${p.id}" aria-label="Spara ${p.name} som favorit" aria-pressed="false">&#9829;</button>
+            ${tag}
+            <button class="qv-btn" type="button" data-qv="${p.id}">Snabbtitt</button>
+        </div>
+        <div class="product-info">
+            <h3>${p.name}</h3>
+            <p class="product-meta">${CAT_LABELS[p.cat]} &middot; ${p.material} &middot; ${AGE_LABELS[p.age]}</p>
+            <div class="product-bottom"><span class="price">${p.price}</span><button class="product-link" type="button" data-qv="${p.id}">Se mer &rarr;</button></div>
+        </div>
+    </article>`;
+}
 
-        if (scrollY < heroHeight) {
-            const progress = scrollY / heroHeight;
-
-            if (sun) {
-                sun.style.transform = `translateY(${scrollY * 0.3}px) scale(${1 + progress * 0.1})`;
-            }
-            if (sunRays) {
-                sunRays.style.transform = `translateY(${scrollY * 0.3}px) rotate(${scrollY * 0.1}deg)`;
-            }
-            if (bee) {
-                bee.style.transform = `translateY(${scrollY * 0.15}px)`;
-            }
-        }
-
-        ticking = false;
+/* ---------- Filterable product grid ---------- */
+const productState = { age: 'all', cat: 'all', expanded: false };
+function productsMatch(p) {
+    return (productState.age === 'all' || p.age === productState.age) &&
+           (productState.cat === 'all' || p.cat === productState.cat);
+}
+function renderProducts() {
+    const grid = document.getElementById('productGrid');
+    if (!grid) return;
+    const empty = document.getElementById('productEmpty');
+    const more = document.getElementById('productMore');
+    const list = PRODUCTS.filter(productsMatch);
+    const mobile = window.matchMedia('(max-width: 768px)').matches;
+    const limit = (mobile && !productState.expanded) ? 6 : list.length;
+    grid.innerHTML = list.slice(0, limit).map(p => productCard(p, false)).join('');
+    if (empty) empty.hidden = list.length > 0;
+    if (more) {
+        const extra = list.length - limit;
+        if (mobile && extra > 0) { more.hidden = false; more.textContent = `Visa fler (${extra})`; }
+        else { more.hidden = true; }
     }
+    refreshFavStates();
+}
+function initProducts() {
+    const grid = document.getElementById('productGrid');
+    if (!grid) return;
+    document.querySelectorAll('.chip').forEach(chip => {
+        chip.setAttribute('aria-pressed', String(chip.classList.contains('is-active')));
+        chip.addEventListener('click', () => {
+            const f = chip.dataset.filter, v = chip.dataset.value;
+            productState[f] = v;
+            productState.expanded = false;
+            document.querySelectorAll(`.chip[data-filter="${f}"]`).forEach(c => {
+                const on = c === chip;
+                c.classList.toggle('is-active', on);
+                c.setAttribute('aria-pressed', String(on));
+            });
+            renderProducts();
+        });
+    });
+    const more = document.getElementById('productMore');
+    if (more) more.addEventListener('click', () => { productState.expanded = true; renderProducts(); });
+    renderProducts();
+    const mq = window.matchMedia('(max-width: 768px)');
+    if (mq.addEventListener) mq.addEventListener('change', () => { productState.expanded = false; renderProducts(); });
+}
+function renderCarousel() {
+    const wrap = document.getElementById('newsWrapper');
+    if (!wrap) return;
+    wrap.innerHTML = PRODUCTS.filter(p => p.news).map(p => `<div class="swiper-slide">${productCard(p, true)}</div>`).join('');
+}
 
-    window.addEventListener('scroll', () => {
-        if (!ticking) {
-            requestAnimationFrame(updateParallax);
-            ticking = true;
+/* ---------- Favorites ---------- */
+let favs = loadJSON(FAV_KEY, []);
+function isFav(id) { return favs.indexOf(id) >= 0; }
+function refreshFavStates() {
+    document.querySelectorAll('.fav').forEach(b => {
+        const on = isFav(b.dataset.id);
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', String(on));
+    });
+}
+function updateFavCount() {
+    const el = document.getElementById('navFavCount');
+    if (!el) return;
+    el.textContent = favs.length;
+    const wrap = el.closest('.nav-fav');
+    if (wrap) wrap.classList.toggle('has-items', favs.length > 0);
+}
+function toggleFav(id) {
+    const i = favs.indexOf(id);
+    if (i < 0) { favs.push(id); toast('Sparad bland favoriter ♥'); }
+    else { favs.splice(i, 1); toast('Borttagen från favoriter'); }
+    saveJSON(FAV_KEY, favs);
+    refreshFavStates();
+    updateFavCount();
+    renderFavPanel();
+    const qvFav = document.getElementById('qvFav');
+    if (qvFav && qvFav.dataset.id === id) updateQvFav(id);
+}
+function renderFavPanel() {
+    const body = document.getElementById('favPanelBody');
+    if (!body) return;
+    const list = favs.map(byId).filter(Boolean);
+    if (!list.length) {
+        body.innerHTML = '<p class="fav-empty">Du har inga sparade favoriter än. Tryck på hjärtat på en leksak så hamnar den här.</p>';
+        return;
+    }
+    body.innerHTML = list.map(p => `<div class="fav-row" data-id="${p.id}">
+        <img src="${uimg(p.imgs[0], 120)}" alt="">
+        <div class="fav-row-info"><strong>${p.name}</strong><span>${p.price}</span></div>
+        <button class="fav-remove" type="button" data-fav-remove="${p.id}" aria-label="Ta bort ${p.name}">&times;</button>
+    </div>`).join('');
+}
+function initFavorites() {
+    updateFavCount();
+    renderFavPanel();
+    const panel = document.getElementById('favPanel');
+    const backdrop = document.getElementById('favBackdrop');
+    const openPanel = () => { if (!panel) return; panel.classList.add('open'); panel.setAttribute('aria-hidden', 'false'); if (backdrop) backdrop.hidden = false; };
+    const closePanel = () => { if (!panel) return; panel.classList.remove('open'); panel.setAttribute('aria-hidden', 'true'); if (backdrop) backdrop.hidden = true; };
+    const navFav = document.getElementById('navFav');
+    if (navFav) navFav.addEventListener('click', openPanel);
+    const pc = document.getElementById('favPanelClose');
+    if (pc) pc.addEventListener('click', closePanel);
+    if (backdrop) backdrop.addEventListener('click', closePanel);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && panel && panel.classList.contains('open')) closePanel(); });
+
+    // Delegated: fav heart toggles + remove-from-panel
+    document.addEventListener('click', (e) => {
+        const fav = e.target.closest('.fav');
+        if (fav) { e.preventDefault(); toggleFav(fav.dataset.id); return; }
+        const rem = e.target.closest('[data-fav-remove]');
+        if (rem) { e.preventDefault(); toggleFav(rem.getAttribute('data-fav-remove')); }
+    });
+}
+
+/* ---------- Quick view ---------- */
+function updateQvFav(id) {
+    const b = document.getElementById('qvFav');
+    if (!b) return;
+    const on = isFav(id);
+    b.classList.toggle('is-active', on);
+    b.textContent = on ? '♥ Sparad favorit' : 'Spara som favorit';
+}
+function openQuickView(id) {
+    const p = byId(id);
+    const qv = document.getElementById('quickView');
+    if (!p || !qv) return;
+    document.getElementById('qvName').textContent = p.name;
+    document.getElementById('qvMeta').textContent = `${CAT_LABELS[p.cat]} · ${p.material} · ${AGE_LABELS[p.age]}`;
+    document.getElementById('qvPrice').textContent = p.price;
+    document.getElementById('qvDesc').textContent = p.desc;
+    document.getElementById('qvBadges').innerHTML = p.badges.map(b => `<span class="qv-badge tag--${b}">${BADGE_LABELS[b]}</span>`).join('');
+    const main = document.getElementById('qvMain');
+    main.src = uimg(p.imgs[0], 900); main.alt = p.name;
+    document.getElementById('qvThumbs').innerHTML = p.imgs.map((im, i) =>
+        `<button class="qv-thumb${i === 0 ? ' is-active' : ''}" type="button" data-img="${uimg(im, 900)}" aria-label="Visa bild ${i + 1}"><img src="${uimg(im, 160)}" alt=""></button>`).join('');
+    document.getElementById('qvFav').dataset.id = p.id;
+    updateQvFav(p.id);
+    qv.removeAttribute('hidden');
+    requestAnimationFrame(() => qv.classList.add('open'));
+    if (lenis) lenis.stop();
+    document.body.style.overflow = 'hidden';
+    addRecent(id);
+    document.getElementById('qvClose').focus();
+}
+function closeQuickView() {
+    const qv = document.getElementById('quickView');
+    if (!qv) return;
+    qv.classList.remove('open');
+    setTimeout(() => qv.setAttribute('hidden', ''), 300);
+    if (lenis) lenis.start();
+    document.body.style.overflow = '';
+}
+function initQuickView() {
+    const qv = document.getElementById('quickView');
+    if (!qv) return;
+    document.addEventListener('click', (e) => {
+        const opener = e.target.closest('[data-qv]');
+        if (opener) { e.preventDefault(); openQuickView(opener.getAttribute('data-qv')); return; }
+        if (e.target.closest('[data-qv-close]')) { closeQuickView(); return; }
+        const thumb = e.target.closest('.qv-thumb');
+        if (thumb) {
+            document.getElementById('qvMain').src = thumb.dataset.img;
+            qv.querySelectorAll('.qv-thumb').forEach(t => t.classList.toggle('is-active', t === thumb));
         }
+    });
+    const closeBtn = document.getElementById('qvClose');
+    if (closeBtn) closeBtn.addEventListener('click', closeQuickView);
+    const qvFav = document.getElementById('qvFav');
+    if (qvFav) qvFav.addEventListener('click', () => { toggleFav(qvFav.dataset.id); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && qv.classList.contains('open')) closeQuickView(); });
+}
+
+/* ---------- Recently viewed ---------- */
+function addRecent(id) {
+    let r = loadJSON(RECENT_KEY, []);
+    r = r.filter(x => x !== id);
+    r.unshift(id);
+    r = r.slice(0, 8);
+    saveJSON(RECENT_KEY, r);
+    renderRecent();
+}
+function renderRecent() {
+    const sec = document.getElementById('nyligen');
+    const row = document.getElementById('recentRow');
+    if (!sec || !row) return;
+    const list = loadJSON(RECENT_KEY, []).map(byId).filter(Boolean);
+    if (!list.length) { sec.hidden = true; return; }
+    sec.hidden = false;
+    row.innerHTML = list.map(p => productCard(p, true)).join('');
+    refreshFavStates();
+}
+
+/* ---------- Split-text hero ---------- */
+function initSplitText() {
+    const h1 = document.querySelector('.hero h1');
+    if (!h1 || prefersReducedMotion || isLite()) return;
+    h1.removeAttribute('data-aos');
+    const frag = document.createDocumentFragment();
+    let idx = 0;
+    const addWord = (text, em) => {
+        const s = document.createElement('span');
+        s.className = 'word' + (em ? ' is-em' : '');
+        s.textContent = text;
+        s.style.animationDelay = (idx * 0.08) + 's';
+        idx++;
+        frag.appendChild(s);
+    };
+    Array.from(h1.childNodes).forEach(node => {
+        if (node.nodeType === 3) {
+            node.textContent.split(/(\s+)/).forEach(tok => {
+                if (/^\s+$/.test(tok)) frag.appendChild(document.createTextNode(' '));
+                else if (tok) addWord(tok, false);
+            });
+        } else if (node.nodeType === 1) {
+            addWord(node.textContent, node.tagName.toLowerCase() === 'em');
+        }
+    });
+    h1.innerHTML = '';
+    h1.appendChild(frag);
+    h1.classList.add('split');
+    // Safety net: guarantee words are visible even if the animation is interrupted
+    setTimeout(() => h1.classList.add('done'), 1200);
+}
+
+/* ---------- Hero parallax ---------- */
+function initHeroParallax() {
+    if (prefersReducedMotion || isLite()) return;
+    const img = document.querySelector('.hero-photo-card img');
+    if (!img) return;
+    img.style.willChange = 'transform';
+    img.style.transform = 'scale(1.06)';
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+            const y = window.scrollY;
+            if (y < 1000) img.style.transform = `translateY(${y * 0.05}px) scale(1.06)`;
+            ticking = false;
+        });
     }, { passive: true });
 }
 
-/* ---------- Honey Jar Easter Egg ---------- */
-(function initEasterEgg() {
-    const honeyJar = document.querySelector('.honey-jar-icon');
-    if (!honeyJar) return;
-
-    let clicks = 0;
-
-    honeyJar.addEventListener('click', () => {
-        clicks++;
-
-        if (clicks >= 3) {
-            clicks = 0;
-            createHoneyExplosion(honeyJar);
-        }
-    });
-
-    function createHoneyExplosion(element) {
-        const rect = element.getBoundingClientRect();
-        const centerX = rect.left + rect.width / 2;
-        const centerY = rect.top + rect.height / 2;
-
-        for (let i = 0; i < 20; i++) {
-            const drop = document.createElement('div');
-            drop.style.cssText = `
-                position: fixed;
-                left: ${centerX}px;
-                top: ${centerY}px;
-                width: ${8 + Math.random() * 12}px;
-                height: ${10 + Math.random() * 14}px;
-                background: ${Math.random() > 0.5 ? '#F5C518' : '#D4A017'};
-                border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
-                pointer-events: none;
-                z-index: 10000;
-            `;
-            document.body.appendChild(drop);
-
-            const angle = (Math.PI * 2 * i) / 20;
-            const velocity = 100 + Math.random() * 150;
-            const dx = Math.cos(angle) * velocity;
-            const dy = Math.sin(angle) * velocity - 50;
-
-            drop.animate([
-                { transform: 'translate(0, 0) scale(1)', opacity: 1 },
-                { transform: `translate(${dx}px, ${dy + 200}px) scale(0)`, opacity: 0 }
-            ], {
-                duration: 800 + Math.random() * 400,
-                easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
-            }).onfinish = () => drop.remove();
-        }
-
-        // Add a fun message
-        const msg = document.createElement('div');
-        msg.textContent = 'DUNDERHONUNG!';
-        msg.style.cssText = `
-            position: fixed;
-            left: ${centerX}px;
-            top: ${centerY - 30}px;
-            transform: translate(-50%, -50%);
-            font-family: 'Fredoka One', cursive;
-            font-size: 2rem;
-            color: #D4A017;
-            text-shadow: 2px 2px 0 #8B4513;
-            pointer-events: none;
-            z-index: 10001;
-        `;
-        document.body.appendChild(msg);
-
-        msg.animate([
-            { transform: 'translate(-50%, -50%) scale(0) rotate(-10deg)', opacity: 0 },
-            { transform: 'translate(-50%, -50%) scale(1.2) rotate(5deg)', opacity: 1, offset: 0.3 },
-            { transform: 'translate(-50%, -150%) scale(0.8) rotate(0deg)', opacity: 0 }
-        ], {
-            duration: 1500,
-            easing: 'ease-out'
-        }).onfinish = () => msg.remove();
-    }
-})();
-
-/* ---------- Character Cards Touch Support ---------- */
-(function initCardTouch() {
-    // On mobile, allow tap to flip character cards
-    if ('ontouchstart' in window) {
-        document.querySelectorAll('.character-card').forEach(card => {
-            card.addEventListener('click', function () {
-                // Remove flipped state from other cards
-                document.querySelectorAll('.character-card').forEach(c => {
-                    if (c !== card) c.classList.remove('touch-flipped');
-                });
-                this.classList.toggle('touch-flipped');
-            });
+/* ---------- Magnetic CTA ---------- */
+function initMagnetic() {
+    if (prefersReducedMotion || isLite()) return;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    document.querySelectorAll('.hero-cta .btn').forEach(btn => {
+        btn.addEventListener('mousemove', (e) => {
+            const r = btn.getBoundingClientRect();
+            const x = e.clientX - r.left - r.width / 2;
+            const y = e.clientY - r.top - r.height / 2;
+            btn.style.transform = `translate(${x * 0.18}px, ${y * 0.32}px)`;
         });
-
-        // Add CSS for touch flip
-        const style = document.createElement('style');
-        style.textContent = `
-            .character-card.touch-flipped .character-card-inner {
-                transform: rotateY(180deg);
-            }
-        `;
-        document.head.appendChild(style);
-    }
-})();
-
-/* ---------- Scroll-triggered Counter Animation ---------- */
-(function initCounters() {
-    const yearEl = document.querySelectorAll('.timeline-year');
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.animation = 'fadeInUp 0.6s ease-out forwards';
-                observer.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.5 });
-
-    yearEl.forEach((el, i) => {
-        el.style.opacity = '0';
-        el.style.animationDelay = `${i * 0.15}s`;
-        observer.observe(el);
+        btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
     });
-})();
+}
 
-/* ---------- Dynamic greeting based on time of day ---------- */
-(function initDynamicGreeting() {
-    const tagline = document.querySelector('.hero-tagline');
-    if (!tagline) return;
+/* ---------- SEO: JSON-LD structured data ---------- */
+function initSEO() {
+    const data = {
+        '@context': 'https://schema.org',
+        '@graph': [
+            { '@type': 'Organization', name: 'Trä & Tass', description: 'Premium leksaker med hjärta sedan 1962.', foundingDate: '1962' },
+            {
+                '@type': 'ItemList', name: 'Sortiment',
+                itemListElement: PRODUCTS.map((p, i) => ({
+                    '@type': 'ListItem', position: i + 1,
+                    item: {
+                        '@type': 'Product', name: p.name, category: CAT_LABELS[p.cat], image: uimg(p.imgs[0], 600),
+                        offers: { '@type': 'Offer', priceCurrency: 'SEK', price: (p.price.match(/\d+/) || ['0'])[0], availability: 'https://schema.org/InStock' }
+                    }
+                }))
+            }
+        ]
+    };
+    const s = document.createElement('script');
+    s.type = 'application/ld+json';
+    s.textContent = JSON.stringify(data);
+    document.head.appendChild(s);
+}
 
-    const hour = new Date().getHours();
-    let greeting = '';
+/* ---------- Toast ---------- */
+let toastTimer = null;
+function toast(msg) {
+    const el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
 
-    if (hour >= 5 && hour < 12) {
-        greeting = 'God morgon! ';
-    } else if (hour >= 12 && hour < 17) {
-        greeting = 'God eftermiddag! ';
-    } else if (hour >= 17 && hour < 22) {
-        greeting = 'God kväll! ';
-    } else {
-        greeting = 'God natt! ';
+/* ---------- Decorative floating shapes ---------- */
+function initShapes() {
+    if (prefersReducedMotion || isLite()) return;
+    const root = document.getElementById('shapes');
+    if (!root) return;
+    const colors = ['#A9B89E', '#E8C4C0', '#C89B6A'];
+    const count = 6;
+    for (let i = 0; i < count; i++) {
+        const s = document.createElement('div');
+        s.className = 'shape';
+        const size = 60 + (i * 23) % 120;
+        s.style.width = s.style.height = size + 'px';
+        s.style.left = ((i * 37) % 92) + '%';
+        s.style.top = ((i * 53) % 88) + '%';
+        s.style.background = colors[i % colors.length];
+        s.style.opacity = '0.12';
+        const dur = 14 + (i * 3) % 12;
+        s.animate([
+            { transform: 'translate(0,0) scale(1)' },
+            { transform: `translate(${(i % 2 ? 1 : -1) * 40}px, ${-30 - (i % 3) * 20}px) scale(1.15)` },
+            { transform: 'translate(0,0) scale(1)' }
+        ], { duration: dur * 1000, iterations: Infinity, easing: 'ease-in-out' });
     }
+}
 
-    tagline.textContent = greeting + tagline.textContent;
-})();
+/* ---------- Footer year ---------- */
+function setYear() {
+    const el = document.getElementById('year');
+    if (el) el.textContent = String(new Date().getFullYear());
+}

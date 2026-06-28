@@ -3,18 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bamse - Världens Starkaste Björn | Fan Sida</title>
-    <meta name="description" content="En fansida tillägnad Bamse, världens starkaste björn, skapad av Rune Andréasson. Utforska karaktärer, äventyr och Bamsevärlden!">
-    <meta name="theme-color" content="#F5C518">
+    <title>Trä & Tass – Premium leksaker med hjärta</title>
+    <meta name="description" content="Trä & Tass – noggrant utvalda premiumleksaker för nyfikna barn. Giftfria material, FSC-certifierat trä och tidlös design. Leksaker med hjärta sedan 1962.">
+    <meta name="theme-color" content="#A9B89E">
 
-    <!-- Favicon (inline honey-gold paw) -->
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='62' r='26' fill='%238B6914'/%3E%3Ccircle cx='30' cy='34' r='10' fill='%23D4A017'/%3E%3Ccircle cx='50' cy='26' r='10' fill='%23D4A017'/%3E%3Ccircle cx='70' cy='34' r='10' fill='%23D4A017'/%3E%3C/svg%3E">
+    <!-- Favicon (inline paw) -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='62' r='24' fill='%23C89B6A'/%3E%3Ccircle cx='30' cy='36' r='9' fill='%23A9B89E'/%3E%3Ccircle cx='50' cy='28' r='9' fill='%23A9B89E'/%3E%3Ccircle cx='70' cy='36' r='9' fill='%23A9B89E'/%3E%3C/svg%3E">
 
     <!-- Open Graph / Twitter -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Bamse – Världens Starkaste Björn">
-    <meta property="og:description" content="En magisk fansida tillägnad Bamse och Rune Andréassons underbara serievärld.">
-    <meta property="og:image" content="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=70">
+    <meta property="og:title" content="Trä & Tass – Premium leksaker med hjärta">
+    <meta property="og:description" content="Noggrant utvalda premiumleksaker för nyfikna barn. Giftfria material och tidlös design.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=1200&q=70">
     <meta name="twitter:card" content="summary_large_image">
 
     <!-- Theme + performance mode before paint (no flash) -->
@@ -25,7 +25,7 @@
                 if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
                 if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
 
-                var p = localStorage.getItem('bamse:perfMode');
+                var p = localStorage.getItem('tt:perfMode');
                 if (!p) {
                     var lite = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
                                (navigator.deviceMemory && navigator.deviceMemory <= 4) ||
@@ -37,18 +37,16 @@
         })();
     </script>
 
-    <!-- Google Fonts -->
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Swiper.js CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-
-    <!-- AOS - Animate On Scroll -->
+    <!-- AOS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
-
     <!-- Custom CSS -->
     <link rel="stylesheet" href="css/style.css">
 </head>
@@ -56,8 +54,8 @@
     <!-- Scroll progress -->
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-    <!-- Floating particles container -->
-    <div id="particles-container" aria-hidden="true"></div>
+    <!-- Decorative floating shapes -->
+    <div id="shapes" aria-hidden="true"></div>
 
     <!-- Floating controls: theme + performance -->
     <div class="control-stack">
@@ -80,611 +78,343 @@
         </button>
     </div>
 
+    <!-- Announcement bar -->
+    <div class="announce" id="announce">
+        <div class="announce-track">
+            <span>Fri frakt över 499 kr</span><span aria-hidden="true">·</span>
+            <span>Giftfria &amp; CE-märkta leksaker</span><span aria-hidden="true">·</span>
+            <span>FSC-certifierat trä</span><span aria-hidden="true">·</span>
+            <span>Designat i Sverige sedan 1962</span><span aria-hidden="true">·</span>
+            <span>Fri frakt över 499 kr</span><span aria-hidden="true">·</span>
+            <span>Giftfria &amp; CE-märkta leksaker</span><span aria-hidden="true">·</span>
+            <span>FSC-certifierat trä</span><span aria-hidden="true">·</span>
+            <span>Designat i Sverige sedan 1962</span><span aria-hidden="true">·</span>
+        </div>
+    </div>
+
     <!-- Navigation -->
     <nav class="navbar" id="navbar">
         <div class="nav-inner">
-            <a href="#hero" class="nav-logo">
-                <span class="logo-paw">&#128062;</span>
-                <span class="logo-text">Bamse</span>
+            <a href="#hero" class="nav-logo" aria-label="Trä &amp; Tass, till startsidan">
+                <span class="logo-mark" aria-hidden="true">
+                    <svg viewBox="0 0 100 100"><circle cx="50" cy="62" r="24"/><circle cx="30" cy="36" r="9"/><circle cx="50" cy="28" r="9"/><circle cx="70" cy="36" r="9"/></svg>
+                </span>
+                <span class="logo-text">Trä&nbsp;&amp;&nbsp;Tass</span>
             </a>
-            <button class="nav-toggle" id="navToggle" aria-label="Meny">
-                <span></span><span></span><span></span>
-            </button>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#hero">Hem</a></li>
-                <li><a href="#om-bamse">Om Bamse</a></li>
-                <li><a href="#karaktarer">Karaktärer</a></li>
-                <li><a href="#aventyr">Äventyr</a></li>
-                <li><a href="#varld">Bamsevärlden</a></li>
-                <li><a href="#galleri">Galleri</a></li>
-                <li><a href="#skaparen">Skaparen</a></li>
-            </ul>
+            <div class="nav-right">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#hero">Hem</a></li>
+                    <li><a href="#kategorier">Kategorier</a></li>
+                    <li><a href="#favoriter">Favoriter</a></li>
+                    <li><a href="#nyheter">Nyheter</a></li>
+                    <li><a href="#om-oss">Om oss</a></li>
+                    <li><a href="#hallbarhet">Hållbarhet</a></li>
+                    <li><a href="#galleri">Galleri</a></li>
+                </ul>
+                <button class="nav-fav" id="navFav" type="button" aria-label="Visa sparade favoriter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                    <span class="nav-fav-count" id="navFavCount">0</span>
+                </button>
+                <button class="nav-toggle" id="navToggle" aria-label="Meny" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
+    <!-- Hero -->
     <header class="hero" id="hero">
-        <div class="hero-photo" aria-hidden="true"></div>
-        <div class="hero-sky">
-            <div class="cloud cloud-1"></div>
-            <div class="cloud cloud-2"></div>
-            <div class="cloud cloud-3"></div>
-            <div class="cloud cloud-4"></div>
-            <div class="sun"></div>
-            <div class="sun-rays"></div>
-        </div>
-
-        <div class="hero-content">
-            <div class="hanging-sign hero-sign">
-                <div class="sign-rope sign-rope-left"></div>
-                <div class="sign-rope sign-rope-right"></div>
-                <div class="sign-board">
-                    <h1>Bamse</h1>
-                    <p class="hero-subtitle">Världens Starkaste Björn</p>
+        <div class="hero-grid container">
+            <div class="hero-copy">
+                <span class="eyebrow" data-aos="fade-up">Leksaker med hjärta · sedan 1962</span>
+                <h1 data-aos="fade-up" data-aos-delay="80">Leksaker som väcker <em>fantasin</em></h1>
+                <p class="hero-lead" data-aos="fade-up" data-aos-delay="160">
+                    Noggrant utvalda leksaker i trä och mjuka material – tillverkade för att utforskas,
+                    älskas och lämnas vidare. Tidlös design, giftfria material och lek som håller i generationer.
+                </p>
+                <div class="hero-cta" data-aos="fade-up" data-aos-delay="240">
+                    <a href="#kategorier" class="btn btn--primary">Upptäck sortimentet</a>
+                    <a href="#om-oss" class="btn btn--ghost">Vår berättelse</a>
+                </div>
+                <div class="hero-proof" data-aos="fade-up" data-aos-delay="320">
+                    <div><strong>60+</strong><span>år av lek</span></div>
+                    <div><strong>0–10</strong><span>år, alla åldrar</span></div>
+                    <div><strong>4,9/5</strong><span>av föräldrar</span></div>
                 </div>
             </div>
-            <p class="hero-tagline" data-aos="fade-up" data-aos-delay="400">
-                En magisk resa genom Rune Andréassons underbara serievärld
-            </p>
-            <a href="#om-bamse" class="honey-btn" data-aos="zoom-in" data-aos-delay="600">
-                <span class="honey-btn-text">Utforska Bamsevärlden</span>
-                <span class="honey-drip"></span>
-            </a>
-        </div>
-
-        <!-- Animated forest foreground -->
-        <div class="hero-forest">
-            <svg class="forest-svg" viewBox="0 0 1440 320" preserveAspectRatio="none">
-                <path class="forest-back" d="M0,320 L0,200 Q60,120 120,180 Q160,100 200,160 Q240,80 280,150 Q320,60 360,140 Q400,90 440,160 Q480,70 520,150 Q560,100 600,170 Q640,80 680,150 Q720,60 760,140 Q800,90 840,170 Q880,70 920,150 Q960,100 1000,160 Q1040,80 1080,150 Q1120,60 1160,140 Q1200,90 1240,170 Q1280,80 1320,150 Q1360,100 1400,160 L1440,140 L1440,320 Z"/>
-                <path class="forest-mid" d="M0,320 L0,220 Q50,160 100,200 Q140,130 180,190 Q220,110 260,180 Q300,100 340,170 Q380,120 420,190 Q460,100 500,180 Q540,130 580,200 Q620,110 660,180 Q700,90 740,170 Q780,120 820,190 Q860,100 900,180 Q940,130 980,200 Q1020,110 1060,180 Q1100,100 1140,170 Q1180,120 1220,190 Q1260,110 1300,180 Q1340,130 1380,200 L1440,180 L1440,320 Z"/>
-                <path class="forest-front" d="M0,320 L0,250 Q40,200 80,230 Q120,170 160,220 Q200,150 240,210 Q280,160 320,220 Q360,140 400,210 Q440,170 480,230 Q520,150 560,220 Q600,180 640,240 Q680,170 720,220 Q760,150 800,210 Q840,170 880,230 Q920,150 960,220 Q1000,180 1040,240 Q1080,160 1120,220 Q1160,170 1200,230 Q1240,150 1280,210 Q1320,170 1360,230 Q1400,190 1440,220 L1440,320 Z"/>
-            </svg>
-        </div>
-
-        <!-- Animated bee -->
-        <div class="bee" id="heroBee" aria-hidden="true">
-            <div class="bee-body">
-                <div class="bee-wing bee-wing-left"></div>
-                <div class="bee-wing bee-wing-right"></div>
-                <div class="bee-stripe"></div>
-                <div class="bee-stripe bee-stripe-2"></div>
-                <div class="bee-face">
-                    <div class="bee-eye"></div>
+            <div class="hero-media">
+                <div class="hero-photo-card">
+                    <img src="https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=900&q=75"
+                         alt="Barn som leker med träleksaker och mjukisdjur på en mjuk matta" loading="eager">
+                </div>
+                <div class="hero-badge">
+                    <span class="hero-badge-emoji" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13C4 7 11 3 20 2c1 9-3 16-9 18z"/><path d="M4 21c2.5-5 6-8.5 11-10.5"/></svg>
+                    </span>
+                    <span>Giftfritt &amp;<br>FSC-trä</span>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- About Bamse Section -->
-    <section class="section section-about" id="om-bamse">
-        <div class="section-bg-pattern"></div>
+    <!-- Trust strip -->
+    <section class="trust" aria-label="Våra löften">
+        <div class="container trust-grid">
+            <div class="trust-item" data-aos="fade-up">
+                <span class="trust-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg></span>
+                <div><strong>CE-märkt &amp; testat</strong><span>Varje leksak är säkerhetsprövad</span></div>
+            </div>
+            <div class="trust-item" data-aos="fade-up" data-aos-delay="80">
+                <span class="trust-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13C4 7 11 3 20 2c1 9-3 16-9 18z"/><path d="M4 21c2.5-5 6-8.5 11-10.5"/></svg></span>
+                <div><strong>Giftfria material</strong><span>Vattenbaserade färger, FSC-trä</span></div>
+            </div>
+            <div class="trust-item" data-aos="fade-up" data-aos-delay="160">
+                <span class="trust-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5h13v11H1z"/><path d="M14 8h4l3 3v5h-7z"/><circle cx="6" cy="18.5" r="1.8"/><circle cx="17.5" cy="18.5" r="1.8"/></svg></span>
+                <div><strong>Fri frakt över 499 kr</strong><span>Snabb &amp; klimatkompenserad</span></div>
+            </div>
+            <div class="trust-item" data-aos="fade-up" data-aos-delay="240">
+                <span class="trust-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2.5 21 6l-4 3.5"/><path d="M3 12V9.5A3.5 3.5 0 0 1 6.5 6H21"/><path d="M7 21.5 3 18l4-3.5"/><path d="M21 12v2.5a3.5 3.5 0 0 1-3.5 3.5H3"/></svg></span>
+                <div><strong>Byggt för att hålla</strong><span>Leksaker att lämna vidare</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="section" id="kategorier">
         <div class="container">
-            <div class="hanging-sign section-sign" data-aos="swing-in">
-                <div class="sign-rope sign-rope-left"></div>
-                <div class="sign-rope sign-rope-right"></div>
-                <div class="sign-board">
-                    <h2>Om Bamse</h2>
+            <div class="section-head" data-aos="fade-up">
+                <span class="eyebrow eyebrow--center">Utforska</span>
+                <h2>Hitta rätt för varje ålder</h2>
+                <p class="section-sub">Sex omsorgsfullt sammansatta kategorier – från första greppleksaken till de stora bygg­äventyren.</p>
+            </div>
+            <div class="cat-grid mobile-collapsed" id="catGrid">
+                <a class="cat-card cat-card--lg" href="#favoriter" data-aos="fade-up" style="--img:url('https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=900&q=70')">
+                    <div class="cat-card-body"><h3>Mjukisdjur</h3><span>Mjuka vänner för livet</span></div>
+                </a>
+                <a class="cat-card" href="#favoriter" data-aos="fade-up" data-aos-delay="60" style="--img:url('https://images.unsplash.com/photo-1558877385-81a1c7e67d72?auto=format&fit=crop&w=700&q=70')">
+                    <div class="cat-card-body"><h3>Träleksaker</h3><span>Tidlöst hantverk</span></div>
+                </a>
+                <a class="cat-card" href="#favoriter" data-aos="fade-up" data-aos-delay="120" style="--img:url('https://images.unsplash.com/photo-1535572290543-960a8046f5af?auto=format&fit=crop&w=700&q=70')">
+                    <div class="cat-card-body"><h3>Pedagogiskt</h3><span>Lek som lär</span></div>
+                </a>
+                <a class="cat-card" href="#favoriter" data-aos="fade-up" data-aos-delay="60" style="--img:url('https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=700&q=70')">
+                    <div class="cat-card-body"><h3>Bygg &amp; konstruktion</h3><span>Bygg din egen värld</span></div>
+                </a>
+                <a class="cat-card" href="#favoriter" data-aos="fade-up" data-aos-delay="120" style="--img:url('https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=700&q=70')">
+                    <div class="cat-card-body"><h3>Pyssel &amp; skapande</h3><span>Måla, klistra, drömma</span></div>
+                </a>
+                <a class="cat-card cat-card--lg" href="#favoriter" data-aos="fade-up" data-aos-delay="60" style="--img:url('https://images.unsplash.com/photo-1492725764893-90b379c2b6e7?auto=format&fit=crop&w=900&q=70')">
+                    <div class="cat-card-body"><h3>Baby &amp; småbarn</h3><span>De allra första leksakerna</span></div>
+                </a>
+            </div>
+            <button class="show-all" id="showAllCats" data-target="catGrid" aria-expanded="false">Visa alla kategorier</button>
+        </div>
+    </section>
+
+    <!-- Featured / Favoriter -->
+    <section class="section section--tint" id="favoriter">
+        <div class="container">
+            <div class="section-head" data-aos="fade-up">
+                <span class="eyebrow eyebrow--center">Utvalda</span>
+                <h2>Föräldrarnas favoriter</h2>
+                <p class="section-sub">Filtrera efter ålder och kategori. Tryck på hjärtat för att spara, eller "Snabbtitt" för fler bilder.</p>
+            </div>
+
+            <div class="filters" data-aos="fade-up">
+                <div class="filter-group" role="group" aria-label="Filtrera efter ålder">
+                    <span class="filter-label">Ålder</span>
+                    <button class="chip is-active" type="button" data-filter="age" data-value="all">Alla</button>
+                    <button class="chip" type="button" data-filter="age" data-value="0-1">0–1 år</button>
+                    <button class="chip" type="button" data-filter="age" data-value="1-3">1–3 år</button>
+                    <button class="chip" type="button" data-filter="age" data-value="3-6">3–6 år</button>
+                </div>
+                <div class="filter-group" role="group" aria-label="Filtrera efter kategori">
+                    <span class="filter-label">Kategori</span>
+                    <button class="chip is-active" type="button" data-filter="cat" data-value="all">Alla</button>
+                    <button class="chip" type="button" data-filter="cat" data-value="mjukisdjur">Mjukisdjur</button>
+                    <button class="chip" type="button" data-filter="cat" data-value="traleksaker">Träleksaker</button>
+                    <button class="chip" type="button" data-filter="cat" data-value="pedagogiskt">Pedagogiskt</button>
+                    <button class="chip" type="button" data-filter="cat" data-value="bygg">Bygg</button>
+                    <button class="chip" type="button" data-filter="cat" data-value="pyssel">Pyssel</button>
+                    <button class="chip" type="button" data-filter="cat" data-value="baby">Baby</button>
                 </div>
             </div>
 
-            <div class="about-grid">
-                <div class="about-card about-card-main" data-aos="fade-right" data-aos-duration="800">
-                    <div class="about-card-inner">
-                        <div class="honey-jar-icon">
-                            <svg viewBox="0 0 100 100" class="honey-jar-svg">
-                                <ellipse cx="50" cy="75" rx="30" ry="20" fill="#D4A017"/>
-                                <rect x="20" y="35" width="60" height="42" rx="8" fill="#F5C518"/>
-                                <rect x="25" y="28" width="50" height="12" rx="4" fill="#8B4513"/>
-                                <ellipse cx="50" cy="28" rx="20" ry="5" fill="#A0522D"/>
-                                <text x="50" y="62" text-anchor="middle" font-size="12" fill="#8B4513" font-weight="bold">DUNDER</text>
-                                <text x="50" y="74" text-anchor="middle" font-size="10" fill="#8B4513">HONUNG</text>
-                                <!-- Honey drip -->
-                                <path d="M35,77 Q35,90 38,95 Q40,100 42,95 Q45,85 42,77" fill="#F5C518" class="honey-drip-svg"/>
-                            </svg>
-                        </div>
-                        <h3>Världens Starkaste Björn</h3>
-                        <p>Bamse är en liten, snäll björn som blir <strong>världens starkaste</strong> när han äter sin farmors <em>dunderhonung</em>. Men det som verkligen gör Bamse speciell är inte hans styrka &ndash; det är hans enorma hjärta och hans tro på att alla kan bli snälla.</p>
-                        <p>Bamse löser problem med vänlighet och klokhet. Våld är alltid sista utvägen, och även skurkarna förtjänar en andra chans. Det är budskapet som gjort Bamse älskad av generationer.</p>
-                    </div>
-                </div>
+            <div class="product-grid" id="productGrid" aria-live="polite"></div>
+            <p class="product-empty" id="productEmpty" hidden>Inga leksaker matchar filtren just nu.</p>
+            <div class="product-more"><button class="show-all" id="productMore" type="button" hidden>Visa fler</button></div>
+        </div>
+    </section>
 
-                <div class="about-facts" data-aos="fade-left" data-aos-duration="800">
-                    <div class="fact-card">
-                        <div class="fact-icon">&#128218;</div>
-                        <div class="fact-text">
-                            <strong>Första numret</strong>
-                            <span>1966</span>
-                        </div>
-                    </div>
-                    <div class="fact-card">
-                        <div class="fact-icon">&#127891;</div>
-                        <div class="fact-text">
-                            <strong>Skapare</strong>
-                            <span>Rune Andréasson</span>
-                        </div>
-                    </div>
-                    <div class="fact-card">
-                        <div class="fact-icon">&#127480;&#127466;</div>
-                        <div class="fact-text">
-                            <strong>Ursprung</strong>
-                            <span>Sverige</span>
-                        </div>
-                    </div>
-                    <div class="fact-card">
-                        <div class="fact-icon">&#128149;</div>
-                        <div class="fact-text">
-                            <strong>Motto</strong>
-                            <span>"Den som är stark måste också vara snäll"</span>
-                        </div>
-                    </div>
-                    <div class="fact-card">
-                        <div class="fact-icon">&#127855;</div>
-                        <div class="fact-text">
-                            <strong>Superkraft</strong>
-                            <span>Dunderhonung!</span>
-                        </div>
-                    </div>
+    <!-- New arrivals carousel -->
+    <section class="section" id="nyheter">
+        <div class="container">
+            <div class="section-head" data-aos="fade-up">
+                <span class="eyebrow eyebrow--center">Just landat</span>
+                <h2>Nyheter i butiken</h2>
+                <p class="section-sub">Färska favoriter, noga utvalda av vårt lekrum-team.</p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="news-carousel" data-aos="fade-up">
+                <div class="swiper news-swiper">
+                <div class="swiper-wrapper" id="newsWrapper"></div>
+                </div>
+                <div class="news-controls">
+                    <button class="swiper-button-prev news-prev" type="button" aria-label="Föregående bild"></button>
+                    <div class="swiper-pagination news-pagination"></div>
+                    <button class="swiper-button-next news-next" type="button" aria-label="Nästa bild"></button>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Characters Section -->
-    <section class="section section-characters" id="karaktarer">
+    <!-- Recently viewed -->
+    <section class="section" id="nyligen" hidden>
         <div class="container">
-            <div class="hanging-sign section-sign" data-aos="swing-in">
-                <div class="sign-rope sign-rope-left"></div>
-                <div class="sign-rope sign-rope-right"></div>
-                <div class="sign-board">
-                    <h2>Karaktärer</h2>
-                </div>
+            <div class="section-head">
+                <span class="eyebrow eyebrow--center">Tillbaka till</span>
+                <h2>Nyligen visade</h2>
             </div>
+            <div class="recent-row" id="recentRow"></div>
+        </div>
+    </section>
 
-            <div class="characters-grid">
-                <!-- Bamse -->
-                <div class="character-card" data-aos="flip-left" data-aos-delay="0">
-                    <div class="character-card-inner">
-                        <div class="character-card-front">
-                            <div class="character-avatar" style="background: linear-gradient(135deg, #8B6914, #D4A017);">
-                                <span class="character-emoji">&#128059;</span>
-                            </div>
-                            <h3>Bamse</h3>
-                            <p class="character-title">Världens Starkaste Björn</p>
-                        </div>
-                        <div class="character-card-back">
-                            <h3>Bamse</h3>
-                            <p>En snäll och rättvis liten björn som bor i ett litet hus nära skogen. Med farmors dunderhonung blir han oövervinnerlig, men hans riktiga styrka ligger i hans goda hjärta.</p>
-                            <div class="character-traits">
-                                <span class="trait">Snäll</span>
-                                <span class="trait">Stark</span>
-                                <span class="trait">Modig</span>
-                            </div>
-                        </div>
-                    </div>
+    <!-- About / Story -->
+    <section class="section section--tint" id="om-oss">
+        <div class="container story">
+            <div class="story-media" data-aos="fade-right">
+                <img src="https://images.unsplash.com/photo-1492725764893-90b379c2b6e7?auto=format&fit=crop&w=900&q=75" alt="Förälder som håller upp ett skrattande barn" loading="lazy">
+            </div>
+            <div class="story-copy" data-aos="fade-left">
+                <span class="eyebrow">Vår historia</span>
+                <h2>Hantverk, omtanke och tid att leka</h2>
+                <p>Trä &amp; Tass började 1962 i en liten verkstad där farfar svarvade sina första träbilar. Tre generationer senare gör vi fortfarande likadant: vi väljer varje leksak med samma fråga i bakhuvudet – <em>skulle vi ge den till våra egna barn?</em></p>
+                <p>Vi tror på leksaker som tål att tappas, älskas och lämnas vidare. Inga skrikiga skärmar, inga onödiga batterier – bara genomtänkt design som låter barnets fantasi göra jobbet.</p>
+                <ul class="story-list">
+                    <li><strong>Familjeägt</strong> i tre generationer</li>
+                    <li><strong>Noga utvalt</strong> – vi säger nej till 9 av 10 leksaker</li>
+                    <li><strong>Reparation &amp; reservdelar</strong> så leksaken lever längre</li>
+                </ul>
+                <a href="#hallbarhet" class="btn btn--primary">Så tänker vi kring hållbarhet</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sustainability / Values -->
+    <section class="section" id="hallbarhet">
+        <div class="container">
+            <div class="section-head" data-aos="fade-up">
+                <span class="eyebrow eyebrow--center">Varför Trä &amp; Tass</span>
+                <h2>Lek med gott samvete</h2>
+                <p class="section-sub">Trygghet och hållbarhet är inte tillval – det är utgångspunkten för allt vi tar in.</p>
+            </div>
+            <div class="value-grid">
+                <div class="value-card" data-aos="fade-up">
+                    <span class="value-ico" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 6 9h3l-4 6h5v5h2v-5h5l-4-6h3z"/><path d="M11 20h2v2h-2z" fill="currentColor" stroke="none"/></svg>
+                    </span>
+                    <h3>FSC-certifierat trä</h3>
+                    <p>Allt trä kommer från ansvarsfullt skötta skogar. Bättre för barnen – och för skogen de växer upp i.</p>
                 </div>
-
-                <!-- Lille Skutt -->
-                <div class="character-card" data-aos="flip-left" data-aos-delay="100">
-                    <div class="character-card-inner">
-                        <div class="character-card-front">
-                            <div class="character-avatar" style="background: linear-gradient(135deg, #E8E8E8, #FFFFFF);">
-                                <span class="character-emoji">&#128048;</span>
-                            </div>
-                            <h3>Lille Skutt</h3>
-                            <p class="character-title">Den Modiga Kaninen</p>
-                        </div>
-                        <div class="character-card-back">
-                            <h3>Lille Skutt</h3>
-                            <p>En liten vit kanin som är Bamses bästa vän. Han är ofta rädd och nervös, men när det verkligen gäller visar han ett otroligt mod. Han springer snabbast av alla!</p>
-                            <div class="character-traits">
-                                <span class="trait">Snabb</span>
-                                <span class="trait">Lojal</span>
-                                <span class="trait">Modig</span>
-                            </div>
-                        </div>
-                    </div>
+                <div class="value-card" data-aos="fade-up" data-aos-delay="80">
+                    <span class="value-ico" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7c3.4 3.4 6 6.2 6 9.6a6 6 0 0 1-12 0c0-3.4 2.6-6.2 6-9.6z"/><path d="M9 14a3 3 0 0 0 3 3"/></svg>
+                    </span>
+                    <h3>Giftfria färger</h3>
+                    <p>Vattenbaserade, salivbeständiga färger utan ftalater. Säkert även för de som smakar på allt.</p>
                 </div>
-
-                <!-- Skalman -->
-                <div class="character-card" data-aos="flip-left" data-aos-delay="200">
-                    <div class="character-card-inner">
-                        <div class="character-card-front">
-                            <div class="character-avatar" style="background: linear-gradient(135deg, #2E7D32, #66BB6A);">
-                                <span class="character-emoji">&#128034;</span>
-                            </div>
-                            <h3>Skalman</h3>
-                            <p class="character-title">Det Kloka Geniet</p>
-                        </div>
-                        <div class="character-card-back">
-                            <h3>Skalman</h3>
-                            <p>En genialisk sköldpadda och uppfinnare som har allt man kan tänka sig i sitt skal. Han lever efter ett strikt mat- och sovschema och hittar alltid en vetenskaplig lösning.</p>
-                            <div class="character-traits">
-                                <span class="trait">Genial</span>
-                                <span class="trait">Uppfinnare</span>
-                                <span class="trait">Metodisk</span>
-                            </div>
-                        </div>
-                    </div>
+                <div class="value-card" data-aos="fade-up" data-aos-delay="160">
+                    <span class="value-ico" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg>
+                    </span>
+                    <h3>Säkerhetstestat</h3>
+                    <p>Varje produkt uppfyller EN71 och CE. Vi tredjepartstestar dessutom slumpvis varje leverans.</p>
                 </div>
-
-                <!-- Farmor -->
-                <div class="character-card" data-aos="flip-left" data-aos-delay="300">
-                    <div class="character-card-inner">
-                        <div class="character-card-front">
-                            <div class="character-avatar" style="background: linear-gradient(135deg, #F8BBD0, #F48FB1);">
-                                <span class="character-emoji">&#128100;</span>
-                            </div>
-                            <h3>Farmor</h3>
-                            <p class="character-title">Dunderhonungens Skapare</p>
-                        </div>
-                        <div class="character-card-back">
-                            <h3>Farmor</h3>
-                            <p>Bamses kloka farmor som tillverkar den magiska dunderhonungen. Hon är omtänksam, vis och alltid redo att hjälpa. Ingen vet det hemliga receptet utom hon!</p>
-                            <div class="character-traits">
-                                <span class="trait">Vis</span>
-                                <span class="trait">Omtänksam</span>
-                                <span class="trait">Hemlig</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Kransen -->
-                <div class="character-card" data-aos="flip-left" data-aos-delay="400">
-                    <div class="character-card-inner">
-                        <div class="character-card-front">
-                            <div class="character-avatar" style="background: linear-gradient(135deg, #424242, #757575);">
-                                <span class="character-emoji">&#128058;</span>
-                            </div>
-                            <h3>Vargen</h3>
-                            <p class="character-title">Skurken Med Gott Hjärta</p>
-                        </div>
-                        <div class="character-card-back">
-                            <h3>Vargen</h3>
-                            <p>Vargen försöker ofta stjäla och luras, men innerst inne har han ett gott hjärta. Bamse visar gång på gång att alla förtjänar en chans att bli bättre.</p>
-                            <div class="character-traits">
-                                <span class="trait">Listig</span>
-                                <span class="trait">Rolig</span>
-                                <span class="trait">Föränderlig</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Husmusen -->
-                <div class="character-card" data-aos="flip-left" data-aos-delay="500">
-                    <div class="character-card-inner">
-                        <div class="character-card-front">
-                            <div class="character-avatar" style="background: linear-gradient(135deg, #BCAAA4, #D7CCC8);">
-                                <span class="character-emoji">&#128045;</span>
-                            </div>
-                            <h3>Husmusen</h3>
-                            <p class="character-title">Den Lilla Vännen</p>
-                        </div>
-                        <div class="character-card-back">
-                            <h3>Husmusen</h3>
-                            <p>En liten mus som bor hos Bamse. Trots sin ringa storlek har Husmusen ett stort hjärta och är alltid med på äventyr tillsammans med sina vänner.</p>
-                            <div class="character-traits">
-                                <span class="trait">Liten</span>
-                                <span class="trait">Modig</span>
-                                <span class="trait">Trogen</span>
-                            </div>
-                        </div>
-                    </div>
+                <div class="value-card" data-aos="fade-up" data-aos-delay="240">
+                    <span class="value-ico" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2.5 21 6l-4 3.5"/><path d="M3 12V9.5A3.5 3.5 0 0 1 6.5 6H21"/><path d="M7 21.5 3 18l4-3.5"/><path d="M21 12v2.5a3.5 3.5 0 0 1-3.5 3.5H3"/></svg>
+                    </span>
+                    <h3>Byggt för generationer</h3>
+                    <p>Robusta material och reservdelar gör att leksaken kan ärvas vidare i stället för att slängas.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Adventures Carousel Section -->
-    <section class="section section-adventures" id="aventyr">
+    <!-- Lifestyle gallery -->
+    <section class="section section--tint" id="galleri">
         <div class="container">
-            <div class="hanging-sign section-sign" data-aos="swing-in">
-                <div class="sign-rope sign-rope-left"></div>
-                <div class="sign-rope sign-rope-right"></div>
-                <div class="sign-board">
-                    <h2>Klassiska Äventyr</h2>
-                </div>
+            <div class="section-head" data-aos="fade-up">
+                <span class="eyebrow eyebrow--center">Lekfullt på riktigt</span>
+                <h2>Ögonblick från lekrummet</h2>
+                <p class="section-sub">Klicka på en bild för att se den större.</p>
             </div>
-
-            <div class="swiper adventures-swiper" data-aos="fade-up">
-                <div class="swiper-wrapper">
-                    <div class="swiper-slide">
-                        <div class="adventure-card">
-                            <div class="adventure-scene" style="background: linear-gradient(135deg, #1a237e, #283593);">
-                                <div class="adventure-stars"></div>
-                                <span class="adventure-icon">&#127756;</span>
-                            </div>
-                            <div class="adventure-content">
-                                <h3>Bamse och Världsresan</h3>
-                                <p>Bamse, Lille Skutt och Skalman ger sig ut på en spännande resa runt hela världen! De möter nya vänner och upplever fantastiska äventyr i fjärran länder.</p>
-                                <div class="adventure-tags">
-                                    <span>Äventyr</span>
-                                    <span>Vänskap</span>
-                                    <span>Klassiker</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiper-slide">
-                        <div class="adventure-card">
-                            <div class="adventure-scene" style="background: linear-gradient(135deg, #b71c1c, #d32f2f);">
-                                <span class="adventure-icon">&#128293;</span>
-                            </div>
-                            <div class="adventure-content">
-                                <h3>Bamse och Reinard Räv</h3>
-                                <p>Den listiga Reinard Räv ställer till med trubbel i byn. Men Bamse vet att även den slipigaste räv kan lära sig att vara snäll.</p>
-                                <div class="adventure-tags">
-                                    <span>Spänning</span>
-                                    <span>Moral</span>
-                                    <span>Humor</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiper-slide">
-                        <div class="adventure-card">
-                            <div class="adventure-scene" style="background: linear-gradient(135deg, #1b5e20, #388e3c);">
-                                <span class="adventure-icon">&#127795;</span>
-                            </div>
-                            <div class="adventure-content">
-                                <h3>Bamse och Skogen</h3>
-                                <p>När skogen hotas av förstörelse måste Bamse och vännerna samarbeta för att rädda djurens hem. Ett tidigt miljöäventyr med viktigt budskap!</p>
-                                <div class="adventure-tags">
-                                    <span>Miljö</span>
-                                    <span>Samarbete</span>
-                                    <span>Natur</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiper-slide">
-                        <div class="adventure-card">
-                            <div class="adventure-scene" style="background: linear-gradient(135deg, #4a148c, #7b1fa2);">
-                                <span class="adventure-icon">&#128302;</span>
-                            </div>
-                            <div class="adventure-content">
-                                <h3>Skalmans Uppfinningar</h3>
-                                <p>Skalman har byggt en fantastisk maskin, men något går snett! Följ med på ett hisnande äventyr där vetenskap möter magi.</p>
-                                <div class="adventure-tags">
-                                    <span>Vetenskap</span>
-                                    <span>Uppfinning</span>
-                                    <span>Kaos</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiper-slide">
-                        <div class="adventure-card">
-                            <div class="adventure-scene" style="background: linear-gradient(135deg, #e65100, #f57c00);">
-                                <span class="adventure-icon">&#127855;</span>
-                            </div>
-                            <div class="adventure-content">
-                                <h3>Dunderhonungens Hemlighet</h3>
-                                <p>Dunderhonungen har försvunnit! Bamse måste hitta farmors hemliga recept innan det hamnar i fel händer. En klassisk historia om ansvar och makt.</p>
-                                <div class="adventure-tags">
-                                    <span>Mysterium</span>
-                                    <span>Spänning</span>
-                                    <span>Klassiker</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiper-slide">
-                        <div class="adventure-card">
-                            <div class="adventure-scene" style="background: linear-gradient(135deg, #01579b, #0288d1);">
-                                <span class="adventure-icon">&#9924;</span>
-                            </div>
-                            <div class="adventure-content">
-                                <h3>Bamse och Vinteräventyret</h3>
-                                <p>Vintern har kommit till Bamses by och med den en mystisk snöstorm. Bamse och hans vänner måste rädda byborna och hitta hemvägen.</p>
-                                <div class="adventure-tags">
-                                    <span>Vinter</span>
-                                    <span>Räddning</span>
-                                    <span>Vänskap</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-pagination"></div>
-                <div class="swiper-button-prev"></div>
-                <div class="swiper-button-next"></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Bamse World Section -->
-    <section class="section section-world" id="varld">
-        <div class="container">
-            <div class="hanging-sign section-sign" data-aos="swing-in">
-                <div class="sign-rope sign-rope-left"></div>
-                <div class="sign-rope sign-rope-right"></div>
-                <div class="sign-board">
-                    <h2>Bamsevärlden</h2>
-                </div>
-            </div>
-
-            <div class="world-grid">
-                <div class="world-card" data-aos="zoom-in" data-aos-delay="0">
-                    <div class="world-card-icon">&#127968;</div>
-                    <h3>Bamses Stuga</h3>
-                    <p>Det mysiga lilla huset i skogsbrynet där Bamse bor med sin familj. Alltid med rök ur skorstenen och doften av nybakat.</p>
-                    <div class="world-card-decoration"></div>
-                </div>
-                <div class="world-card" data-aos="zoom-in" data-aos-delay="100">
-                    <div class="world-card-icon">&#127794;</div>
-                    <h3>Den Stora Skogen</h3>
-                    <p>En magisk plats full av äventyr och mystik. Här bor många av Bamses vänner och här utspelar sig de flesta äventyren.</p>
-                    <div class="world-card-decoration"></div>
-                </div>
-                <div class="world-card" data-aos="zoom-in" data-aos-delay="200">
-                    <div class="world-card-icon">&#127855;</div>
-                    <h3>Farmors Kök</h3>
-                    <p>Det hemliga laboratoriet där dunderhonungen tillverkas! Bara farmor själv känner till det magiska receptet.</p>
-                    <div class="world-card-decoration"></div>
-                </div>
-                <div class="world-card" data-aos="zoom-in" data-aos-delay="300">
-                    <div class="world-card-icon">&#128295;</div>
-                    <h3>Skalmans Verkstad</h3>
-                    <p>Fullt med uppfinningar, instrument och böcker. Här skapas de mest fantastiska maskinerna i hela Bamsevärlden!</p>
-                    <div class="world-card-decoration"></div>
-                </div>
-            </div>
-
-            <!-- Animated scene -->
-            <div class="world-scene" data-aos="fade-up" data-aos-duration="1200">
-                <div class="world-scene-inner">
-                    <div class="scene-ground"></div>
-                    <div class="scene-house">
-                        <div class="house-body"></div>
-                        <div class="house-roof"></div>
-                        <div class="house-door"></div>
-                        <div class="house-window">
-                            <div class="window-glow"></div>
-                        </div>
-                        <div class="house-chimney">
-                            <div class="smoke smoke-1"></div>
-                            <div class="smoke smoke-2"></div>
-                            <div class="smoke smoke-3"></div>
-                        </div>
-                    </div>
-                    <div class="scene-tree scene-tree-1">
-                        <div class="tree-trunk"></div>
-                        <div class="tree-crown"></div>
-                    </div>
-                    <div class="scene-tree scene-tree-2">
-                        <div class="tree-trunk"></div>
-                        <div class="tree-crown"></div>
-                    </div>
-                    <div class="scene-flower scene-flower-1"></div>
-                    <div class="scene-flower scene-flower-2"></div>
-                    <div class="scene-flower scene-flower-3"></div>
-                    <div class="scene-butterfly" id="sceneButterfly">
-                        <div class="butterfly-wing butterfly-wing-left"></div>
-                        <div class="butterfly-wing butterfly-wing-right"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Gallery Section -->
-    <section class="section section-gallery" id="galleri">
-        <div class="container">
-            <div class="hanging-sign section-sign" data-aos="swing-in">
-                <div class="sign-rope sign-rope-left"></div>
-                <div class="sign-rope sign-rope-right"></div>
-                <div class="sign-board">
-                    <h2>Bamsevärldens Natur</h2>
-                </div>
-            </div>
-
-            <p class="gallery-intro" data-aos="fade-up">Den svenska skogen, solen och honungen som inspirerat Bamsevärlden i över ett halvt sekel. Klicka på en bild för att se den större.</p>
-
             <div class="gallery-grid" id="galleryGrid">
-                <figure class="gallery-item wide" data-aos="fade-up" tabindex="0"
-                    data-full="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1600&q=80" data-caption="Solljus genom den djupa skogen">
-                    <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=700&q=70" alt="Solljus som silar genom höga skogsträd" loading="lazy">
-                    <figcaption class="gallery-item-caption">Den djupa skogen</figcaption>
+                <figure class="gallery-item wide" data-aos="fade-up" tabindex="0" data-full="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=1600&q=80" data-caption="Fri lek i full fart" role="button" aria-label="Förstora bilden: Fri lek i full fart">
+                    <img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=700&q=70" alt="Barn som springer och hoppar av glädje utomhus" loading="lazy">
+                    <figcaption class="gallery-item-caption">Fri lek</figcaption>
                 </figure>
-                <figure class="gallery-item tall" data-aos="fade-up" data-aos-delay="80" tabindex="0"
-                    data-full="https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=1200&q=80" data-caption="Gyllene honungskaka">
-                    <img src="https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=600&q=70" alt="Närbild på gyllene honungskaka" loading="lazy">
-                    <figcaption class="gallery-item-caption">Dunderhonung</figcaption>
+                <figure class="gallery-item tall" data-aos="fade-up" data-aos-delay="80" tabindex="0" data-full="https://images.unsplash.com/photo-1597413545419-4013431dbfec?auto=format&fit=crop&w=1200&q=80" data-caption="Bästa kompisar" role="button" aria-label="Förstora bilden: Bästa kompisar">
+                    <img src="https://images.unsplash.com/photo-1597413545419-4013431dbfec?auto=format&fit=crop&w=600&q=70" alt="Två leende barn tätt ihop" loading="lazy">
+                    <figcaption class="gallery-item-caption">Bästa kompisar</figcaption>
                 </figure>
-                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="160" tabindex="0"
-                    data-full="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1400&q=80" data-caption="Gyllene ängar i sommarljus">
-                    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=600&q=70" alt="Gyllene gräsäng i solnedgång" loading="lazy">
-                    <figcaption class="gallery-item-caption">Sommaräng</figcaption>
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="160" tabindex="0" data-full="https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=1400&q=80" data-caption="Första leksakerna" role="button" aria-label="Förstora bilden: Första leksakerna">
+                    <img src="https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=600&q=70" alt="Bebis som leker med leksaker på mattan" loading="lazy">
+                    <figcaption class="gallery-item-caption">Första leksakerna</figcaption>
                 </figure>
-                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="240" tabindex="0"
-                    data-full="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1400&q=80" data-caption="Dimmig skogssjö i gryningen">
-                    <img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=600&q=70" alt="Dimmig skog speglad i en lugn sjö" loading="lazy">
-                    <figcaption class="gallery-item-caption">Skogssjön</figcaption>
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="240" tabindex="0" data-full="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1400&q=80" data-caption="Pyssel utan gränser" role="button" aria-label="Förstora bilden: Pyssel utan gränser">
+                    <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=600&q=70" alt="Skrattande barn med målarfärg i ansiktet" loading="lazy">
+                    <figcaption class="gallery-item-caption">Pyssel</figcaption>
                 </figure>
-                <figure class="gallery-item tall" data-aos="fade-up" data-aos-delay="120" tabindex="0"
-                    data-full="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1400&q=80" data-caption="Bergslandskap i kvällsljus">
-                    <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=600&q=70" alt="Bergslandskap badat i gyllene kvällsljus" loading="lazy">
-                    <figcaption class="gallery-item-caption">Kvällsljus</figcaption>
+                <figure class="gallery-item tall" data-aos="fade-up" data-aos-delay="120" tabindex="0" data-full="https://images.unsplash.com/photo-1492725764893-90b379c2b6e7?auto=format&fit=crop&w=1400&q=80" data-caption="Stunder som räknas" role="button" aria-label="Förstora bilden: Stunder som räknas">
+                    <img src="https://images.unsplash.com/photo-1492725764893-90b379c2b6e7?auto=format&fit=crop&w=600&q=70" alt="Förälder lyfter upp sitt barn" loading="lazy">
+                    <figcaption class="gallery-item-caption">Tillsammans</figcaption>
                 </figure>
-                <figure class="gallery-item wide" data-aos="fade-up" data-aos-delay="200" tabindex="0"
-                    data-full="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=1600&q=80" data-caption="Stjärnhimmel över skogen – god natt!">
-                    <img src="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=700&q=70" alt="Stjärnklar natthimmel över silhuett av skog" loading="lazy">
-                    <figcaption class="gallery-item-caption">Stjärnhimlen</figcaption>
+                <figure class="gallery-item wide" data-aos="fade-up" data-aos-delay="200" tabindex="0" data-full="https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?auto=format&fit=crop&w=1600&q=80" data-caption="Äventyr varje dag" role="button" aria-label="Förstora bilden: Äventyr varje dag">
+                    <img src="https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?auto=format&fit=crop&w=700&q=70" alt="Barn utomhus i lekfull pose" loading="lazy">
+                    <figcaption class="gallery-item-caption">Äventyr</figcaption>
                 </figure>
             </div>
         </div>
     </section>
 
-    <!-- Creator Section -->
-    <section class="section section-creator" id="skaparen">
+    <!-- Testimonials -->
+    <section class="section" id="omdomen">
         <div class="container">
-            <div class="hanging-sign section-sign" data-aos="swing-in">
-                <div class="sign-rope sign-rope-left"></div>
-                <div class="sign-rope sign-rope-right"></div>
-                <div class="sign-board">
-                    <h2>Skaparen</h2>
-                </div>
+            <div class="section-head" data-aos="fade-up">
+                <span class="eyebrow eyebrow--center">Omdömen</span>
+                <h2>Älskat av familjer</h2>
             </div>
-
-            <div class="creator-content">
-                <div class="creator-portrait" data-aos="fade-right">
-                    <div class="portrait-frame">
-                        <div class="portrait-placeholder">
-                            <span>&#9997;&#65039;</span>
-                            <p>Rune Andréasson</p>
-                            <p class="portrait-years">1925 &ndash; 1999</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="creator-text" data-aos="fade-left">
-                    <h3>Rune Andréasson</h3>
-                    <p>Rune Andréasson var en svensk serieskapare och illustratör som föddes den 26 november 1925 i Lindome. Han skapade Bamse 1966, en figur som skulle bli en av Sveriges mest älskade seriekaraktärer genom tiderna.</p>
-                    <p>Andréassons vision var enkel men kraftfull: en stark hjälte som visar att <strong>den som är stark också måste vara snäll</strong>. Genom Bamse förmedlade han viktiga värderingar om vänskap, tolerans, rättvisa och empati till generationer av barn.</p>
-                    <p>Bamsetidningen startade som en bilaga till tidningen Centum 1966 och blev en egen tidning 1973. Idag har Bamse blivit ett kulturarv och en av de mest lästa serietidningarna i Sverige, med miljontals läsare genom åren.</p>
-
-                    <div class="creator-timeline">
-                        <div class="timeline-item">
-                            <div class="timeline-year">1925</div>
-                            <div class="timeline-event">Rune Andréasson föds i Lindome</div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-year">1966</div>
-                            <div class="timeline-event">Bamse skapas och publiceras första gången</div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-year">1973</div>
-                            <div class="timeline-event">Bamse blir en egen tidning</div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-year">1999</div>
-                            <div class="timeline-event">Rune Andréasson går bort, arvet lever vidare</div>
-                        </div>
-                    </div>
-                </div>
+            <div class="testi-grid">
+                <figure class="testi" data-aos="fade-up">
+                    <div class="stars" aria-label="5 av 5">★★★★★</div>
+                    <blockquote>Kvaliteten är i en helt annan klass. Tågbanan har gått i arv från storasyster och ser fortfarande ut som ny.</blockquote>
+                    <figcaption><span class="avatar" aria-hidden="true">EM</span>Emma M. · Göteborg</figcaption>
+                </figure>
+                <figure class="testi" data-aos="fade-up" data-aos-delay="80">
+                    <div class="stars" aria-label="5 av 5">★★★★★</div>
+                    <blockquote>Äntligen leksaker utan plast och pip. Vår son leker längre och lugnare med träklossarna än med något annat.</blockquote>
+                    <figcaption><span class="avatar" aria-hidden="true">JK</span>Johan K. · Malmö</figcaption>
+                </figure>
+                <figure class="testi" data-aos="fade-up" data-aos-delay="160">
+                    <div class="stars" aria-label="5 av 5">★★★★★</div>
+                    <blockquote>Snabb leverans och så fint paketerat att det kändes som en present redan från start. Köper alltid härifrån nu.</blockquote>
+                    <figcaption><span class="avatar" aria-hidden="true">SA</span>Sara A. · Stockholm</figcaption>
+                </figure>
             </div>
         </div>
     </section>
 
-    <!-- Quote Section -->
-    <section class="section section-quote">
-        <div class="container">
-            <blockquote class="bamse-quote" data-aos="zoom-in">
-                <div class="quote-marks">&ldquo;</div>
-                <p>Den som är stark måste också vara snäll</p>
-                <footer>&mdash; Bamse</footer>
-            </blockquote>
-        </div>
-    </section>
-
-    <!-- Newsletter Section -->
+    <!-- Newsletter -->
     <section class="section-newsletter">
         <div class="container">
             <div class="newsletter-inner" data-aos="zoom-in">
-                <span class="news-emoji" aria-hidden="true">&#128238;</span>
-                <h2>Få post från skogen</h2>
-                <p>Anmäl dig så hör vi av oss när det finns nytt från Bamsevärlden. Inget krångel &ndash; bara honungssöta nyheter.</p>
+                <span class="news-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7.5 7.3 5.1a2 2 0 0 0 2.4 0L20.5 7.5"/></svg>
+                </span>
+                <h2>Få 10 % på första köpet</h2>
+                <p>Anmäl dig till nyhetsbrevet för leksakstips, guider efter ålder och förhandstillgång till nyheter.</p>
                 <form class="newsletter-form" id="newsletterForm" novalidate>
                     <input type="email" id="newsletterEmail" placeholder="din@epost.se" aria-label="E-postadress" required>
                     <button type="submit">Prenumerera</button>
@@ -696,43 +426,80 @@
 
     <!-- Footer -->
     <footer class="site-footer">
-        <div class="footer-forest">
-            <svg viewBox="0 0 1440 200" preserveAspectRatio="none">
-                <path d="M0,200 L0,100 Q40,50 80,80 Q120,20 160,70 Q200,10 240,60 Q280,20 320,70 Q360,0 400,60 Q440,30 480,80 Q520,10 560,60 Q600,30 640,80 Q680,10 720,60 Q760,20 800,70 Q840,0 880,60 Q920,30 960,80 Q1000,10 1040,60 Q1080,20 1120,70 Q1160,0 1200,60 Q1240,30 1280,80 Q1320,10 1360,60 Q1400,30 1440,70 L1440,200 Z" fill="#1a3a1a"/>
-            </svg>
-        </div>
-        <div class="footer-content">
-            <div class="container">
-                <div class="footer-grid">
-                    <div class="footer-col">
-                        <h4>Bamse Fan Sida</h4>
-                        <p>En hyllning till Bamse och Rune Andréassons fantastiska serievärld. Denna sida är skapad av fans, för fans.</p>
-                    </div>
-                    <div class="footer-col">
-                        <h4>Snabblänkar</h4>
-                        <ul>
-                            <li><a href="#hero">Hem</a></li>
-                            <li><a href="#om-bamse">Om Bamse</a></li>
-                            <li><a href="#karaktarer">Karaktärer</a></li>
-                            <li><a href="#aventyr">Äventyr</a></li>
-                        </ul>
-                    </div>
-                    <div class="footer-col">
-                        <h4>Utforska</h4>
-                        <ul>
-                            <li><a href="#varld">Bamsevärlden</a></li>
-                            <li><a href="#galleri">Galleri</a></li>
-                            <li><a href="#skaparen">Skaparen</a></li>
-                        </ul>
-                    </div>
+        <div class="footer-content container">
+            <div class="footer-grid">
+                <div class="footer-col footer-brand">
+                    <a href="#hero" class="nav-logo nav-logo--footer">
+                        <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="62" r="24"/><circle cx="30" cy="36" r="9"/><circle cx="50" cy="28" r="9"/><circle cx="70" cy="36" r="9"/></svg></span>
+                        <span class="logo-text">Trä &amp; Tass</span>
+                    </a>
+                    <p>Premium leksaker med hjärta sedan 1962. Tillverkade för att utforskas, älskas och lämnas vidare.</p>
                 </div>
-                <div class="footer-bottom">
-                    <p>Fansida skapad med &#128152; | Bamse &copy; Bamse Förlaget | Skapad av Rune Andréasson</p>
-                    <p class="footer-disclaimer">Detta är en inofficiell fansida. Alla rättigheter tillhör respektive ägare.</p>
+                <div class="footer-col footer-col--acc">
+                    <h4 class="footer-heading"><button class="footer-toggle" type="button" aria-expanded="false">Sortiment<span class="footer-acc-icon" aria-hidden="true"></span></button></h4>
+                    <ul class="footer-links">
+                        <li><a href="#kategorier">Kategorier</a></li>
+                        <li><a href="#favoriter">Favoriter</a></li>
+                        <li><a href="#nyheter">Nyheter</a></li>
+                    </ul>
                 </div>
+                <div class="footer-col footer-col--acc">
+                    <h4 class="footer-heading"><button class="footer-toggle" type="button" aria-expanded="false">Om oss<span class="footer-acc-icon" aria-hidden="true"></span></button></h4>
+                    <ul class="footer-links">
+                        <li><a href="#om-oss">Vår historia</a></li>
+                        <li><a href="#hallbarhet">Hållbarhet</a></li>
+                        <li><a href="#omdomen">Omdömen</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col footer-col--acc">
+                    <h4 class="footer-heading"><button class="footer-toggle" type="button" aria-expanded="false">Kundservice<span class="footer-acc-icon" aria-hidden="true"></span></button></h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Frakt &amp; retur</a></li>
+                        <li><a href="#">Säkerhet &amp; CE</a></li>
+                        <li><a href="#">Kontakta oss</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© <span id="year">2026</span> Trä &amp; Tass. Premium leksaker med hjärta.</p>
+                <p class="footer-disclaimer">Demosida – produkter, priser och köp är exempel och inget riktigt sortiment.</p>
             </div>
         </div>
     </footer>
+
+    <!-- Quick view modal -->
+    <div class="qv" id="quickView" role="dialog" aria-modal="true" aria-label="Snabbtitt på produkt" hidden>
+        <div class="qv-backdrop" data-qv-close></div>
+        <div class="qv-dialog" role="document">
+            <button class="qv-close" id="qvClose" type="button" aria-label="Stäng">&times;</button>
+            <div class="qv-gallery">
+                <img class="qv-main" id="qvMain" src="" alt="">
+                <div class="qv-thumbs" id="qvThumbs"></div>
+            </div>
+            <div class="qv-info">
+                <div class="qv-badges" id="qvBadges"></div>
+                <h3 id="qvName"></h3>
+                <p class="qv-meta" id="qvMeta"></p>
+                <p class="qv-price" id="qvPrice"></p>
+                <p class="qv-desc" id="qvDesc"></p>
+                <div class="qv-actions">
+                    <button class="btn btn--primary qv-fav" id="qvFav" type="button">Spara som favorit</button>
+                    <a href="#favoriter" class="btn btn--ghost" data-qv-close>Till sortimentet</a>
+                </div>
+                <p class="qv-note">Demo – köp och lager kräver en e-handelstjänst (t.ex. Snipcart/Shopify).</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Favorites panel -->
+    <div class="fav-backdrop" id="favBackdrop" hidden></div>
+    <aside class="fav-panel" id="favPanel" aria-label="Dina favoriter" aria-hidden="true">
+        <div class="fav-panel-head">
+            <h3>Dina favoriter</h3>
+            <button class="fav-panel-close" id="favPanelClose" type="button" aria-label="Stäng favoriter">&times;</button>
+        </div>
+        <div class="fav-panel-body" id="favPanelBody"></div>
+    </aside>
 
     <!-- Lightbox -->
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Bildvisning">
@@ -749,6 +516,9 @@
             <polyline points="18 15 12 9 6 15"></polyline>
         </svg>
     </button>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
